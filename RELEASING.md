@@ -1,11 +1,27 @@
-# Publishing a Windows release
+# Building PlyPocket for Windows
 
-These instructions are for the project owner. Use a Windows x64 machine with Node.js 26, npm, Chrome and an authenticated GitHub CLI.
+Use Windows x64 with Node.js 26, npm and Chrome. From the project directory, run the following commands in PowerShell.
+
+```powershell
+npm ci
+npm test
+npm run dist:win
+node smoke.js
+node test.js --desktop
+```
+
+If npm skips the Electron download, run `node node_modules/electron/install.js` after installing dependencies. The test suite exercises all 33 tools in Chrome and the packaged app, checks JPEG output in 21 languages and tests the updater. The smoke test uses separate profiles for the installer and portable modes.
+
+The installer, portable executable and SHA256SUMS.txt are in `release/`. See the [license](LICENSE) before distributing any build.
+
+## Publishing a release
+
+The following steps are for the project owner and require GitHub CLI access to the repository.
 
 1. Bump the numeric version in package.json and package-lock.json using `npm version patch --no-git-tag-version` or the appropriate increment. Update the download links in README.md, CHANGELOG.md and RELEASE.md. Use plain Markdown bullets starting with a hyphen for the highlights shown in the app.
-2. Run `npm ci`, `npm test`, `npm run dist:win` and `node smoke.js` and `node test.js --desktop`. If npm blocks the Electron postinstall, run `node node_modules/electron/install.js`. The smoke test uses isolated profiles with both edition flags and captures windows.png.
+2. Run the build and tests above. Check the generated cover, buttons and screenshots.
 3. Check the portable app and installer in a disposable Windows environment. Commit the source and updated artwork. Push main.
-4. Create a **draft** with the two EXEs and SHA256SUMS.txt from release/. Compare the digests shown by GitHub with the local hashes before publishing. Example for 1.2.0 in PowerShell
+4. Create a **draft** with the two EXEs and SHA256SUMS.txt from release/. Compare the digests shown by GitHub with the local hashes before publishing. Example for 1.3.0 in PowerShell
 
 ```powershell
 $v = (Get-Content package.json -Raw | ConvertFrom-Json).version

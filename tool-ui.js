@@ -28,8 +28,74 @@ function translate(s) {
   const [key, unit] = s.split(" (");
   return t(key) + (unit ? " (" + unit : "");
 }
+function formats(values) {
+  const group = document.createElement("fieldset");
+  group.className = "formats wide";
+  group.innerHTML = "<legend>" + t(174) + "</legend>";
+  const hints = {
+    JPEG: t(175),
+    PNG: t(176),
+    WebP: t(177),
+    Auto: "JPG / WebP",
+    GIF: t(139) + " · 256 " + t(100),
+    BMP: "Windows · 24 bit",
+    ICO: "Windows · 256 × 256",
+    MP4: "MP4 · " + t(4),
+    WebM: "WebM · VP8 / VP9",
+    MP3: "MP3 · 192 kbps",
+    WAV: "PCM · 16 bit",
+    OGG: "Opus · 128 kbps",
+    CSV: "A,B,C",
+    TSV: "A ⇥ B ⇥ C",
+    JSON: '[ { "A": "…" } ]',
+  };
+  for (const value of values) {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "format";
+    radio.value = value;
+    radio.defaultChecked = value === values[0];
+    label.append(radio, value === "JPEG" ? "JPG / JPEG" : t(value));
+    const help = document.createElement("small");
+    const guides = {
+      en: {
+        MP4: "Phones and video players",
+        WebM: "Video for websites",
+        MP3: "Music and podcasts",
+        WAV: "Uncompressed audio for editing",
+        OGG: "Compact audio with Opus",
+        ICO: "Website or Windows icon",
+        BMP: "Uncompressed Windows image",
+        GIF: "One still image, up to 256 colors",
+        CSV: "Spreadsheet with commas",
+        TSV: "Spreadsheet with tabs",
+        JSON: "One object per row",
+      },
+      he: {
+        MP4: "לטלפונים ולנגני וידאו",
+        WebM: "וידאו לאתרי אינטרנט",
+        MP3: "מוזיקה ופודקאסטים",
+        WAV: "שמע לא דחוס לעריכה",
+        OGG: "שמע דחוס בקידוד Opus",
+        ICO: "סמל לאתר או ל־Windows",
+        BMP: "תמונה לא דחוסה",
+        GIF: "תמונה אחת, עד 256 צבעים",
+        CSV: "טבלה מופרדת בפסיקים",
+        TSV: "טבלה מופרדת בטאבים",
+        JSON: "אובייקט לכל שורה",
+      },
+    };
+    help.textContent =
+      guides[document.documentElement.lang]?.[value] ?? hints[value];
+    label.append(help);
+    group.append(label);
+  }
+  return group;
+}
 function field(spec) {
   const [label, ...values] = spec.split("|");
+  if (label === "Format") return formats(values);
   const l = document.createElement("label");
   l.textContent = translate(label);
   const numeric =
@@ -58,6 +124,12 @@ function field(spec) {
         new Option(translate(value) + (label === "Rotate" ? "°" : ""), value),
       );
   }
+  if (label === "Quality (%)") {
+    l.className = "wide quality";
+    const help = document.createElement("small");
+    help.textContent = t(178);
+    l.append(help);
+  }
   l.append(control);
   return l;
 }
@@ -78,6 +150,7 @@ function message(error) {
   );
 }
 function format(i, list, vals) {
+  if (i >= 23) return vals[0] ?? { 28: "TXT", 31: "GZIP", 32: t(83) }[i];
   if (i === 0) return vals[0];
   if (i === 1)
     return vals[0] !== "Auto"
@@ -88,7 +161,7 @@ function format(i, list, vals) {
               list.map((f) => (f.type === "image/jpeg" ? "JPEG" : "WebP")),
             ),
           ].join(" / ")
-        : "JPEG → JPEG · " + t(20) + " → WebP";
+        : "JPG / WebP";
   return [
     "",
     "",
@@ -175,11 +248,11 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
   };
   const allowed =
     accept === imgs
-      ? "JPG · PNG · WebP · GIF · BMP · AVIF"
+      ? "JPG · PNG · WebP · GIF · BMP · AVIF · SVG · ICO · JFIF"
       : accept === "application/pdf"
         ? "PDF"
         : accept === "video/*"
-          ? "MP4 · WebM"
+          ? "MP4 · MOV · WebM · MKV"
           : accept === "audio/*"
             ? "MP3 · WAV · FLAC · OGG"
             : accept || t(5);
@@ -209,7 +282,10 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     live = $("#live");
   const labels = specs.map(field);
   form.append(...labels);
-  const values = () => labels.map((l) => l.lastChild.value);
+  const values = () =>
+    labels.map((l) =>
+      l.matches("fieldset") ? form.elements.format.value : l.lastChild.value,
+    );
   const meta = document.createElement("div");
   meta.className = "between wide";
   const note = document.createElement("span");
@@ -254,6 +330,19 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     add(e.dataTransfer.files);
   };
   function refresh() {
+    if ([23, 25, 30].includes(i)) {
+      // Don't offer a container or table conversion back to the same type.
+      const ext = files[0]?.name.split(".").pop().toLowerCase();
+      const radios = [...form.querySelectorAll('input[name="format"]')];
+      for (const radio of radios) {
+        radio.disabled = radio.value.toLowerCase() === ext;
+        radio.parentElement.hidden = radio.disabled;
+      }
+      const first = radios.find((r) => !r.disabled);
+      const selected = radios.find((r) => r.checked && !r.disabled);
+      for (const radio of radios) radio.defaultChecked = radio === first;
+      (selected || first).checked = true;
+    }
     release(inputs);
     bar.replaceChildren();
     list.replaceChildren();
@@ -344,10 +433,14 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     }
     if (i === 4)
       labels.slice(1).forEach((l) => (l.hidden = mode !== "Custom pixels"));
-    if (i === 0) labels[1].hidden = mode === "PNG";
-    labels.forEach((l) => (l.lastChild.disabled = l.hidden));
+    if (i === 0) labels[1].hidden = !["WebP", "JPEG"].includes(mode);
+    labels.forEach((l) => {
+      if (!l.matches("fieldset")) l.lastChild.disabled = l.hidden;
+    });
     submit.disabled = files.length < min;
     const fmt = format(i, files, values());
+    if (i === 0 || (i >= 23 && specs.length))
+      submit.textContent = t(21) + " → " + fmt;
     note.textContent =
       t(160) +
       " · " +
@@ -444,7 +537,7 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
         };
         img.src = url(first, outputs);
         result.append(img);
-      } else if (first?.type === "audio/wav") {
+      } else if (first?.type.startsWith("audio/")) {
         const a = document.createElement("audio");
         a.controls = true;
         a.src = url(first, outputs);

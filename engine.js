@@ -1,5 +1,6 @@
 import { t } from "./i18n.js";
-import { videoGif } from "./video.js";
+import { transcode, exportPDF, frames, table, gzip } from "./conversions.js";
+import { videoGif, snapshot } from "./video.js";
 import { PDFDocument, degrees } from "pdf-lib";
 import { zipSync, unzipSync } from "fflate";
 import gifenc from "gifenc";
@@ -50,6 +51,54 @@ function draw(ctx, img, fit = "Stretch", white = false) {
     );
 }
 async function encode(ctx, format = "PNG", q = 90) {
+  const { width: w, height: h } = ctx.canvas;
+  if (format === "GIF") {
+    const gif = GIFEncoder(),
+      data = pixels(ctx),
+      palette = quantize(data, 256);
+    gif.writeFrame(applyPalette(data, palette), w, h, { palette });
+    gif.finish();
+    return new Blob([gif.bytes()], { type: "image/gif" });
+  }
+  if (format === "ICO") {
+    // One PNG-backed 256px icon. Zero width/height bytes represent 256.
+    const png = await encode(ctx);
+    const header = new DataView(new ArrayBuffer(22));
+    header.setUint16(2, 1, true);
+    header.setUint16(4, 1, true);
+    header.setUint16(10, 1, true);
+    header.setUint16(12, 32, true);
+    header.setUint32(14, png.size, true);
+    header.setUint32(18, 22, true);
+    return new Blob([header, png], { type: "image/x-icon" });
+  }
+  if (format === "BMP") {
+    const stride = (w * 3 + 3) & ~3;
+    const data = new Uint8Array(54 + stride * h),
+      view = new DataView(data.buffer);
+    data.set([66, 77]);
+    for (const [offset, value] of [
+      [2, data.length],
+      [10, 54],
+      [14, 40],
+      [18, w],
+      [22, h],
+      [34, stride * h],
+    ])
+      view.setUint32(offset, value, true);
+    view.setUint16(26, 1, true);
+    view.setUint16(28, 24, true);
+    const rgba = pixels(ctx);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const src = (y * w + x) * 4,
+          dst = 54 + (h - y - 1) * stride + x * 3;
+        data[dst] = rgba[src + 2];
+        data[dst + 1] = rgba[src + 1];
+        data[dst + 2] = rgba[src];
+      }
+    return new Blob([data], { type: "image/bmp" });
+  }
   const mime = "image/" + format.toLowerCase();
   const blob = await new Promise((r) => ctx.canvas.toBlob(r, mime, q / 100));
   check(blob?.type === mime, "This browser cannot encode " + format + ".");
@@ -57,6 +106,19 @@ async function encode(ctx, format = "PNG", q = 90) {
 }
 async function picture(f) {
   try {
+    if (/\.svg$/i.test(f) || f.type === "image/svg+xml") {
+      const url = URL.createObjectURL(new Blob([f], { type: "image/svg+xml" }));
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const ctx = canvas(img.naturalWidth, img.naturalHeight);
+        ctx.drawImage(img, 0, 0, ctx.canvas.width, ctx.canvas.height);
+        return await createImageBitmap(ctx.canvas);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
     return await createImageBitmap(f);
   } catch {
     throw Error("Choose a browser-readable image.");
@@ -74,8 +136,13 @@ async function transform(name, f, [a, b, c, d, e]) {
       case "Compress image": {
         format = a === "Auto" ? (f.type === "image/jpeg" ? "JPEG" : "WebP") : a;
         const r = +c ? Math.min(1, c / w) : 1;
-        ctx = canvas(w * r, h * r);
-        draw(ctx, img, "Stretch", format === "JPEG");
+        ctx = format === "ICO" ? canvas(256, 256) : canvas(w * r, h * r);
+        draw(
+          ctx,
+          img,
+          format === "ICO" ? "Contain" : "Stretch",
+          ["JPEG", "BMP", "GIF"].includes(format),
+        );
         break;
       }
       case "Resize image": {
@@ -399,10 +466,82 @@ export async function processFiles(name, files, options, cancel) {
     "Choose up to 500 files totaling 200 MB.",
   );
   let results = [];
-  if (name.includes("PDF") || name === "Extract pages")
+  const file = files[0];
+  const base = stem(file);
+  let total = 0;
+  async function saveFrame(w, h, render) {
+    const ctx = canvas(w, h);
+    if (a === "JPEG") {
+      ctx.fillStyle = "white";
+      ctx.fillRect(0, 0, w, h);
+    }
+    await render(ctx);
+    const blob = await encode(ctx, a);
+    check((total += blob.size) <= 209715200, "Output limit");
+    const suffix = String(results.length + 1).padStart(3, "0");
+    results.push(
+      output(
+        blob,
+        base + "-" + suffix + "." + (a === "JPEG" ? "jpg" : a.toLowerCase()),
+        blob.type,
+      ),
+    );
+    ctx.canvas.width = 0;
+  }
+  if (name === "PDF to images" || name === "PDF to text") {
+    const text = await exportPDF(
+      file,
+      name === "PDF to text",
+      b,
+      saveFrame,
+      cancel,
+    );
+    if (text) return [output(text, base + ".txt", "text/plain")];
+  } else if (name === "GIF frames") await frames(file, saveFrame, cancel);
+  else if (name === "Video frame") await snapshot(file, b, saveFrame);
+  else if (name.includes("PDF") || name === "Extract pages")
     results = await docs(name, files, options);
   else
     switch (name) {
+      case "Convert audio":
+      case "Convert video":
+      case "Video to audio": {
+        if (a === "WAV") return [await wave(file, [0, 0])];
+        const blob = await transcode(file, a, cancel);
+        return [
+          output(blob, base + "-converted." + a.toLowerCase(), blob.type),
+        ];
+      }
+      case "Convert table": {
+        const data = await table(file, a);
+        return [
+          output(
+            data,
+            base + "-converted." + a.toLowerCase(),
+            {
+              CSV: "text/csv",
+              TSV: "text/tab-separated-values",
+              JSON: "application/json",
+            }[a],
+          ),
+        ];
+      }
+      case "Create GZIP":
+        return [
+          output(
+            await gzip(file, false, cancel),
+            file.name + ".gz",
+            "application/gzip",
+          ),
+        ];
+      case "Extract GZIP":
+        return [
+          output(
+            await gzip(file, true, cancel),
+            file.name.replace(/\.tgz$/i, ".tar").replace(/\.gz$/i, "") ||
+              "file",
+          ),
+        ];
       case "Video to GIF":
         return [await videoGif(files[0], options, cancel)];
       case "Audio to WAV":

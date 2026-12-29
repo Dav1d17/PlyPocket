@@ -15,3 +15,5 @@ En yüksek|Sıkıştırma yok|Ön ek|Başlangıç|Stil|Kompakt|Süre|Bitiş|Otom
 Güncellemeleri denetle|Denetleniyor…|En güncel sürümü kullanıyorsunuz|Yenilikler|Yeni EXE dosyasını kaydet|Güncellemeyi indir|İndiriliyor|Kuruluma hazır|Kapatmadan önce çalışmanızı kaydedin.|Kapat ve yükle
 İndirilen dosya doğrulandı|Bu kopyayı kapatıp yeni EXE dosyasını açın.|Güncelleme kullanılamıyor|Tekrar dene|Yinelenen dosya bulunamadı.|Sayfa aralığını kontrol edin.|Daha küçük boyutlar seçin.|Dosya sınırı aşıldı.|Zaman aralığını kontrol edin.|Sıfırla
 Çıktı|Önizleme|Favorilere ekle|Favorilerden kaldır|Tümünü kaydet|Varsayılan kalite|Başka bir araç seç|İptal|Değişikliklerden vazgeçilsin mi?|Kaydedilmemiş sonuçlarınız kaybolacak.
+Şimdi güncelle|Daha sonra güncelle|Bu sürümü atla|Dosya türüne göre göz at|Farklı kaydet|Fotoğraf · beyaz arka plan|Logo ve şeffaflık|Web için küçük dosyalar|Düşük kalite yer kazandırır|Dosya türü seçin
+Video dönüştür|Videodan ses çıkar|Ses dönüştür|Video karesi|PDF’den görüntüye|PDF’den metne|GIF kareleri|Tablo dönüştür|GZIP oluştur|GZIP çıkart

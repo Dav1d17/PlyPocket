@@ -19,6 +19,29 @@ function waitFor(video, event) {
     video.addEventListener("error", finish);
   });
 }
+export async function snapshot(file, start, save) {
+  const video = document.createElement("video");
+  const url = URL.createObjectURL(file);
+  try {
+    video.muted = true;
+    const loaded = waitFor(video, "loadeddata");
+    video.src = url;
+    await loaded;
+    if (start >= video.duration) throw Error("Invalid time");
+    if (start > 0) {
+      const seek = waitFor(video, "seeked");
+      video.currentTime = +start;
+      await seek;
+    }
+    await save(video.videoWidth, video.videoHeight, (ctx) =>
+      ctx.drawImage(video, 0, 0),
+    );
+  } finally {
+    video.removeAttribute("src");
+    video.load();
+    URL.revokeObjectURL(url);
+  }
+}
 export async function videoGif(file, [start, seconds, width, fps], cancel) {
   const video = document.createElement("video");
   const url = URL.createObjectURL(file);

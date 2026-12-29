@@ -1,18 +1,19 @@
-## A simpler workspace
+## What's new in 1.3.0
 
-- Start with five shortcuts or drop files to see compatible tools.
-- Find tools by file type and action, or press Ctrl K to search.
-- Choose from 20 interface languages and three appearance modes in Settings.
-- Preview image edits and compare file sizes before saving.
-- Get clearer warnings for incompatible files, missing inputs and unsaved results.
-- Extract PDF pages without a misleading preset and format JSON without rounding large numbers.
+- Drop a file to see every compatible tool, or browse by file type before opening one.
+- Convert videos to MP4 or WebM, save a frame, or extract the sound as MP3, WAV or OGG.
+- Export PDF pages as images or copy selectable text into a TXT file.
+- Make Windows icons, save BMP and GIF images, and split animated GIFs into frames.
+- Convert CSV, TSV and JSON tables and pack or unpack GZIP files.
+- Find GIF maker in the sidebar and switch to Hebrew in Settings.
+- Update now, get a reminder next time or skip a release.
 
-### Which download should I choose?
+## Which file should I download?
 
-**PlyPocket-Setup-1.2.0.exe** is recommended for Windows 10 or 11 x64. Run the wizard and open PlyPocket from Start.
+**[Windows installer](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-Setup-1.3.0.exe)** adds PlyPocket to your Start menu.
 
-**PlyPocket-Portable-1.2.0.exe** runs without installation. When updating, save the new copy, close the old one and open the new file.
+**[Portable EXE](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-Portable-1.3.0.exe)** runs directly. If you're updating a portable copy, close it before opening the new one.
 
-The EXEs are unsigned. Windows may display an unknown publisher warning. Download only from this repository and compare the file hash with SHA256SUMS.txt. Source archives are for inspecting the code.
+Both downloads are for Windows 10 and 11 on x64 PCs. The builds are unsigned, so Windows may show an unknown publisher warning. Use [SHA256SUMS.txt](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt) to check your download.
 
-The original HTML edition cannot update itself. Download a Windows edition once to get future update prompts. Browser preferences stay in your browser.
+Video support varies by codec. PDF text extraction needs selectable text.

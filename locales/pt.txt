@@ -15,3 +15,5 @@ Máxima|Sem compressão|Prefixo|Início|Estilo|Compacto|Duração|Fim|Automátic
 Buscar atualizações|Buscando…|Tudo atualizado|Novidades|Salvar novo EXE|Baixar atualização|Baixando|Pronto para instalar|Salve seu trabalho antes de fechar.|Fechar e instalar
 Download verificado|Feche esta cópia e abra o novo EXE.|Atualização indisponível|Tentar novamente|Nenhum duplicado.|Confira o intervalo de páginas.|Reduza as dimensões.|Limite de arquivos excedido.|Confira o intervalo de tempo.|Redefinir
 Saída|Prévia|Adicionar aos favoritos|Remover dos favoritos|Salvar tudo|Qualidade padrão|Escolher outra ferramenta|Cancelar|Descartar alterações?|Os resultados não salvos serão perdidos.
+Atualizar agora|Atualizar mais tarde|Pular esta versão|Explorar por tipo de arquivo|Salvar como|Fotos · fundo branco|Logotipos e transparência|Arquivos pequenos para a web|Qualidade menor economiza espaço|Escolha um tipo de arquivo
+Converter vídeo|Vídeo para áudio|Converter áudio|Quadro de vídeo|PDF para imagens|PDF para texto|Quadros do GIF|Converter tabela|Criar GZIP|Extrair GZIP

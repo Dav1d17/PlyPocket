@@ -15,3 +15,5 @@ Highest|Keep am as e be|Start of name|Start|Style|Compact|How long|End|Auto|Firs
 Check for updates|We dey check…|You get the latest version|Wetin dey new|Save new EXE|Download update|E dey download|Ready to install|Save your work before you close am.|Close and install
 We don verify the download|Close this copy and open the new EXE.|Update no dey available|Try again|We no find files wey be the same.|Check the page numbers.|Pick smaller width and height.|You don pass file limit.|Check start and end time.|Reset
 Result|See am first|Add to tools wey you like|Remove from tools wey you like|Save all|Default quality|Pick another tool|Cancel|Leave the changes?|Any result wey you never save go lost.
+Update now|Update later|Skip dis version|Find by file type|Save as|Photo · white background|Logo and clear background|Small files for web|Lower quality dey save space|Choose file type
+Change video|Video to sound|Change audio|Picture from video|PDF to pictures|PDF to text|GIF pictures|Change table|Make GZIP|Open GZIP

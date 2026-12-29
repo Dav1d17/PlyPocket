@@ -15,3 +15,5 @@ Maksimum|Tanpa kompresi|Awalan|Mulai|Gaya|Ringkas|Durasi|Akhir|Otomatis|Bingkai 
 Periksa pembaruan|Memeriksa…|Anda menggunakan versi terbaru|Yang baru|Simpan EXE baru|Unduh pembaruan|Mengunduh|Siap dipasang|Simpan pekerjaan Anda sebelum menutup aplikasi.|Tutup dan pasang
 Unduhan terverifikasi|Tutup salinan ini dan buka file EXE baru.|Pembaruan tidak tersedia|Coba lagi|Tidak ada duplikat yang ditemukan.|Periksa rentang halaman.|Pilih dimensi yang lebih kecil.|Batas file terlampaui.|Periksa rentang waktu.|Atur ulang
 Hasil|Pratinjau|Tambahkan ke favorit|Hapus dari favorit|Simpan semua|Kualitas bawaan|Pilih alat lain|Batal|Buang perubahan?|Hasil yang belum disimpan akan hilang.
+Perbarui sekarang|Perbarui nanti|Lewati versi ini|Telusuri menurut jenis file|Simpan sebagai|Foto · latar putih|Logo dan transparansi|File kecil untuk web|Kualitas rendah menghemat ruang|Pilih jenis file
+Konversi video|Video ke audio|Konversi audio|Cuplikan video|PDF ke gambar|PDF ke teks|Bingkai GIF|Konversi tabel|Buat GZIP|Ekstrak GZIP

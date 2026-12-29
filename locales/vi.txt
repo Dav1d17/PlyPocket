@@ -15,3 +15,5 @@ Tối đa|Không nén|Tiền tố|Bắt đầu|Kiểu|Thu gọn|Thời lượng|
 Kiểm tra cập nhật|Đang kiểm tra…|Bạn đang dùng phiên bản mới nhất|Có gì mới|Lưu tệp EXE mới|Tải bản cập nhật|Đang tải xuống|Sẵn sàng cài đặt|Lưu công việc trước khi đóng.|Đóng và cài đặt
 Đã xác minh tệp tải xuống|Đóng phiên bản này và mở tệp EXE mới.|Không thể cập nhật|Thử lại|Không tìm thấy tệp trùng lặp.|Kiểm tra phạm vi trang.|Chọn kích thước nhỏ hơn.|Đã vượt quá giới hạn tệp.|Kiểm tra khoảng thời gian.|Đặt lại
 Kết quả|Xem trước|Thêm vào mục yêu thích|Xóa khỏi mục yêu thích|Lưu tất cả|Chất lượng mặc định|Chọn công cụ khác|Hủy|Bỏ thay đổi?|Bạn sẽ mất các kết quả chưa lưu.
+Cập nhật ngay|Cập nhật sau|Bỏ qua phiên bản này|Duyệt theo loại tệp|Lưu dưới dạng|Ảnh · nền trắng|Logo và nền trong suốt|Tệp nhỏ cho web|Giảm chất lượng để tiết kiệm dung lượng|Chọn loại tệp
+Chuyển đổi video|Video sang âm thanh|Chuyển đổi âm thanh|Khung hình video|PDF sang ảnh|PDF sang văn bản|Khung hình GIF|Chuyển đổi bảng|Tạo GZIP|Giải nén GZIP

@@ -1,83 +1,89 @@
-![PlyPocket — File tools. All local.. 23 local tools for Windows](cover.png)
+![PlyPocket. 33 offline file tools for Windows.](cover.png)
 
-# PlyPocket for Windows
+<p align="center">
+  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-Setup-1.3.0.exe"><img src="installer.png" width="46%" alt="Download the Windows installer for PlyPocket 1.3.0"></a>
+  &nbsp;
+  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-Portable-1.3.0.exe"><img src="portable.png" width="46%" alt="Download the portable EXE for PlyPocket 1.3.0"></a>
+</p>
 
-Crop a folder of photos, turn a video into a GIF or pull three pages from a PDF. **Your files stay on your computer.** Every tool works offline, with no account, ads or analytics.
+<p align="center">
+  Windows 10 and 11 (x64) · Free for personal use · <a href="https://github.com/Dav1d17/PlyPocket/releases/tag/v1.3.0">What's new in 1.3.0</a> · <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt">Checksums</a>
+</p>
 
-[![Version](https://img.shields.io/github/v/release/Dav1d17/PlyPocket?color=514ce6&label=Windows)](https://github.com/Dav1d17/PlyPocket/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Dav1d17/PlyPocket/total?color=514ce6)](https://github.com/Dav1d17/PlyPocket/releases)
-[![License](https://img.shields.io/badge/license-personal_use-6454ad)](LICENSE)
+Drop a file into PlyPocket and it shows you what you can do with it. A photo can become a smaller JPEG, a PDF page or a Windows icon. A video can become a GIF, an MP3 or a single frame you want to keep.
 
-## Download
+**Your files stay on your PC.** All 33 tools work offline. There's no account to set up.
 
-| Windows 10 or 11 · x64 | Which one should I choose? |
-| --- | --- |
-| **[Download installer](https://github.com/Dav1d17/PlyPocket/releases/download/v1.2.0/PlyPocket-Setup-1.2.0.exe)** | Recommended. Run setup, then launch PlyPocket from Start or your desktop. |
-| **[Download portable EXE](https://github.com/Dav1d17/PlyPocket/releases/download/v1.2.0/PlyPocket-Portable-1.2.0.exe)** | Run directly without installing. Preferences can still be saved on this PC. |
+## Start with a file
 
-Windows may show an unknown publisher warning because the builds are unsigned. Check the [SHA-256 hashes](https://github.com/Dav1d17/PlyPocket/releases/download/v1.2.0/SHA256SUMS.txt) against `Get-FileHash` in PowerShell.
+Say someone sends you a MOV file and you only need the sound. Drop it on **Home**, choose **Video to audio**, pick **MP3** and save the result. You can also choose **MOV** under **Browse by file type** to see the options before you open anything.
 
-[What's new](CHANGELOG.md) · [All releases](https://github.com/Dav1d17/PlyPocket/releases) · [Report a bug](https://github.com/Dav1d17/PlyPocket/issues/new/choose) · [Privacy and security](SECURITY.md)
+![PlyPocket in dark mode showing the nine tools available for a MOV file](formats.png)
 
-![PlyPocket on Windows with tool search, category filters and favorites](windows.png)
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search by name or format. Click the star on a tool to keep it in **Favorites**.
 
-## Get started
+## What can I do with my files?
 
-1. Start with one of five shortcuts, or drop files on Home for up to five compatible suggestions. Browse Images, Media, PDF or Files and filter by action. Press `Ctrl K` or `/` to search.
-2. Drop your files into a tool and adjust the settings. Use the arrows to reorder images or PDF documents.
-3. Run the tool and save the result. Most batch tools offer a ZIP alongside individual files.
+**Photos and graphics**
 
-## Settings and languages
+Resize a folder of photos, crop a screenshot or add a watermark. Convert images to JPG, PNG, WebP, BMP, GIF or ICO. You can also rotate, flip, adjust colors, extract a palette and remove metadata.
 
-Open **Settings** in the sidebar to change the language, select a light, dark or system theme, or set the default JPEG and WebP quality. The controls are translated into 20 languages, including right-to-left layouts for Arabic, Egyptian Arabic and Urdu. License text and GitHub release notes remain in their published language.
+**Video and audio**
 
-English · 简体中文 · हिन्दी · Español · العربية · Français · বাংলা · Português · Русский · Bahasa Indonesia · اردو · Deutsch · 日本語 · Naijá · العربية المصرية · मराठी · Tiếng Việt · తెలుగు · Hausa · Türkçe
+Convert a video to MP4 or WebM, save a frame as an image or extract the soundtrack as MP3, WAV or OGG. Convert audio to MP3 or OGG, or trim a recording and save it as WAV.
 
-## Updates
+**GIFs**
 
-PlyPocket checks GitHub for a newer stable release on each launch and shows the highlights as a list. Choose **Download update**, save any work, then choose **Close and install**. The Windows wizard finishes the upgrade. You can dismiss the prompt and return to **Updates** later.
+Make a loop from a video clip or a series of images. Drag the files in, put them in order and try **Ping-pong** to play the sequence forward and back. You can also save individual frames from an existing GIF.
 
-Portable users can save the new EXE from the app, close the current copy and open the new one. Users of the [original browser version](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.0.0) need to download a Windows edition once.
+**PDFs**
 
-## Toolbox
+Turn photos into one PDF, combine documents, rotate pages or split a file. In **Extract pages**, enter `5, 1, 3-4` to put page 5 first. Export pages as images or save selectable text as a TXT file.
 
-| Category | Tools |
-| --- | --- |
-| Images | Convert to JPEG, PNG or WebP, compress with size comparison, resize, crop, rotate and flip, adjust colors, watermark, extract a palette, strip metadata |
-| GIF & media | Animate stills with adjustable delay, palette and playback order, convert a video clip to GIF, trim audio to PCM WAV |
-| PDF | Images to PDF, merge, split, extract and reorder pages, rotate |
-| Files | Create and extract ZIPs, batch rename, find duplicate contents, generate SHA-256 checksums, format or minify JSON |
+**Files and tables**
 
-**Try a loop.** Open GIF maker, select three images, reorder them using the arrows, choose Ping-pong and set the delay to 150 ms. The first image sets the aspect ratio.
+Create or unpack ZIP and GZIP files, rename a batch, find duplicates and calculate SHA-256 checksums. Convert tables between CSV, TSV and JSON, or make a dense JSON file easier to read.
 
-## Privacy and design
+<details>
+<summary><strong>See the home screen</strong></summary>
 
-The desktop app bundles its interface, fonts and file processing code. The file tools cannot make network requests. A separate desktop process checks GitHub for releases and downloads an update only when requested. The GitHub link in Settings opens the repository in your default browser. Settings and favorites use local storage.
+![Five shortcuts on the Windows home screen, with the file picker and sidebar](windows.png)
 
-The design draws on [Squoosh](https://github.com/GoogleChromeLabs/squoosh) for local processing, [iLoveIMG](https://www.iloveimg.com/help/documentation) for batch operations, [Ezgif](https://ezgif.com/maker) for animation controls and [PDF24](https://tools.pdf24.org/en/) for page operations.
+</details>
 
-## Limits
+<details>
+<summary><strong>File limits and format support</strong></summary>
 
-- Inputs share a 200 MB / 500 file limit. Processing happens in memory. Large operations can temporarily freeze the tab or exhaust memory. Use smaller batches, especially on mobile.
-- Still image tools use a single frame. Browser codec support varies. Most edits export PNG. JPEG and GIF flatten transparency onto white. Re-encoding can increase size. Canvas output is limited to 32 MP and 16,384 px per side.
-- GIF jobs allow up to 64 million total frame pixels. Video clips are capped at 20 seconds. Audio exports use the first two channels at the browser audio context's sample rate.
-- Use ordinary unencrypted PDFs. Rebuilding pages may lose forms, signatures, links or document-level features. Keep originals.
-- ZIP extraction flattens folders and numbers duplicate names. Use trusted files. JSON formatting preserves number literals and duplicate keys.
+* Each job accepts up to 500 files totaling 200 MB. Processing uses memory, so split large jobs into smaller batches if needed.
+* Images can be up to 32 megapixels and 16,384 pixels per side. Still image tools use the first frame. JPEG, BMP and GIF exports put transparent areas on a white background. ICO output is 256 × 256.
+* Video support depends on the codecs in the file and on your computer. Conversion uses the main video and audio tracks. WAV export uses up to two channels. Video clips for GIFs can be up to 20 seconds. GIF creation allows 64 million pixels across all frames.
+* PDF and GIF extraction support up to 500 pages or frames. Use unencrypted PDFs. Scanned pages need OCR before you can extract text. Some fonts and images may render differently. Keep originals with signatures, forms and links.
+* Tables can be up to 10 MB. Use unique column names or a JSON array of flat objects. CSV and TSV exports add an apostrophe before potential spreadsheet formulas. The separate **Format JSON** tool preserves number literals and duplicate keys.
+* ZIP extraction saves files without their folder structure and numbers duplicate names.
 
-## Reproduce the build
+</details>
 
-On Windows x64 with Node.js 26, npm and Chrome installed, run the following commands.
+## Installing and updating
 
-```powershell
-npm ci
-npm test
-npm run dist:win
-node smoke.js
-node test.js --desktop
-```
+Choose the **installer** to add PlyPocket to your Start menu. Choose the **portable EXE** to run it directly. Both editions are unsigned, so Windows may show an unknown publisher warning. You can compare the download with the [published checksums](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt) using `Get-FileHash` in PowerShell.
 
-The tests exercise 23 file exports in offline Chrome and Electron, check JPEG conversion in every language, check release selection and download verification, and launch the packaged Electron app with both edition flags. The EXEs and checksum file appear in `release/`. See [release instructions](RELEASING.md) for the update protocol.
+PlyPocket checks GitHub for updates when it opens. **Update now** downloads the release. **Update later** asks again next time. **Skip this version** waits for a newer release. For the portable edition, save the new EXE, close the old copy and open the new one.
 
-## License
+The tools themselves cannot connect to the internet. The updater runs separately. [How updates and privacy work](SECURITY.md)
 
-PlyPocket is **source-available for free personal, noncommercial use**. Modification, redistribution, and commercial use require permission, subject to the exceptions in the [license](LICENSE). GitHub's platform rights still apply. Third-party notices are embedded under License & credits. Your files and outputs are yours.
+<details>
+<summary><strong>Languages and appearance</strong></summary>
+
+Open **Settings** to change the language, choose a light or dark theme, follow your Windows theme or set the default image quality.
+
+English · Español · Français · Português · Deutsch · Türkçe · Русский · Bahasa Indonesia · Tiếng Việt · Hausa · Naijá · 简体中文 · 日本語 · हिन्दी · বাংলা · मराठी · తెలుగు · עברית · العربية · العربية المصرية · اردو
+
+Hebrew, Arabic, Egyptian Arabic and Urdu use a right-to-left layout. Release notes and license text appear in their original language.
+
+</details>
+
+## Project
+
+[Report a bug](https://github.com/Dav1d17/PlyPocket/issues/new?template=bug.yml) · [Release history](CHANGELOG.md) · [Build from source](RELEASING.md) · [Report a security issue](SECURITY.md)
+
+PlyPocket is free for personal, noncommercial use. The [license](LICENSE) explains which uses require permission. Your files and outputs belong to you. Third-party notices are in **Settings → License & credits**.

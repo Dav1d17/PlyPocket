@@ -1,5 +1,14 @@
 # Release history
 
+## [1.3.0](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.3.0) · File conversion
+
+* Added ten tools, including video conversion, audio extraction, PDF export, GIF frame extraction, table conversion and GZIP support.
+* Added BMP, GIF and ICO output, plus SVG, JFIF and ICO input.
+* Replaced the five-result limit with a complete list of compatible tools. You can also browse by file type without loading a file.
+* Gave all 33 tools their own artwork and added a GIF maker tab.
+* Added Hebrew and a right-to-left layout.
+* Added reminders and the option to skip a release.
+
 ## [1.2.0](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.2.0) · A simpler workspace
 
 - Start with five shortcuts or drop files to get compatible suggestions. Browse by file type and action without losing the selection.

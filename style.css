@@ -246,9 +246,6 @@ h1 {
   font-weight: 730;
   margin: 0 0 19px;
 }
-section:not([hidden]) ~ h1 {
-  margin-top: 34px;
-}
 h2 {
   font-weight: 730;
   font-size: 25px;
@@ -321,12 +318,6 @@ article:hover {
   font-weight: 440;
   display: block;
   margin-top: 2px;
-}
-.card > svg {
-  color: var(--dim);
-}
-[dir="rtl"] .card > svg {
-  transform: scaleX(-1);
 }
 .tile {
   flex: none;
@@ -631,9 +622,6 @@ progress {
   section {
     padding-block: 10px;
   }
-  section:not([hidden]) ~ h1 {
-    margin-top: 20px;
-  }
   h1 {
     margin-bottom: 13px;
   }
@@ -736,9 +724,6 @@ progress {
   h1 {
     font-size: 23px;
   }
-  section:not([hidden]) ~ h1 {
-    margin-top: 20px;
-  }
   .card {
     padding: 13px 10px;
   }
@@ -747,9 +732,6 @@ progress {
   }
   .card small {
     font-size: 13px;
-  }
-  .card > svg {
-    display: none;
   }
   .star {
     inset-inline-end: 8px;
@@ -829,9 +811,6 @@ progress {
   .workspace {
     padding-top: 5px;
   }
-  section:not([hidden]) ~ h1 {
-    margin: 14px 0 10px;
-  }
   #grid {
     gap: 6px;
   }
@@ -875,4 +854,160 @@ progress {
     top: 14px;
     inset-inline-end: 10px;
   }
+}
+
+.toolHeading,
+#browse,
+.defer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolHeading {
+  justify-content: space-between;
+  margin: 0 0 16px;
+}
+#dropzone:not([hidden]) ~ .toolHeading {
+  margin-top: 24px;
+}
+.toolHeading h1 {
+  margin: 0;
+}
+#browse {
+  color: var(--dim);
+  font-weight: 550;
+  font-size: 14px;
+}
+#fileType {
+  width: auto;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 12px;
+  min-height: 38px;
+}
+#grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+}
+#grid .card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+#grid .card > span:nth-child(2) {
+  padding: 0;
+  width: 100%;
+}
+#grid .tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+}
+#grid .star {
+  top: 10px;
+  inset-inline-end: 9px;
+  transform: none;
+}
+article:hover {
+  transform: translateY(-2px);
+}
+@media (min-width: 1120px) {
+  #grid.shortcuts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  #grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #grid .card {
+    padding: 12px;
+    gap: 10px;
+  }
+  #grid .star {
+    inset-inline-end: 3px;
+    top: 5px;
+  }
+}
+.formats {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.formats legend {
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.formats label {
+  display: block;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-weight: 700;
+}
+.formats label:has(:checked) {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.formats input {
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  vertical-align: middle;
+  margin: 0;
+  margin-inline-end: 6px;
+  accent-color: var(--accent);
+}
+.formats small,
+.quality small {
+  display: block;
+  color: var(--dim);
+  font-weight: 450;
+  font-size: 13px;
+  margin-top: 4px;
+}
+form .quality {
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 0 8px;
+  align-items: center;
+}
+.quality input {
+  grid-area: 1/2/3/3;
+}
+@media (max-width: 540px) {
+  .formats {
+    grid-template-columns: 1fr;
+  }
+  .formats small {
+    margin-inline-start: 21px;
+  }
+}
+#updateDialog .primary {
+  width: 100%;
+  margin-top: 20px;
+}
+.defer {
+  margin-top: 10px;
+}
+.defer button {
+  flex: 1 1 140px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.defer button:hover {
+  background: var(--soft);
 }

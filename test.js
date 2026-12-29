@@ -7,11 +7,27 @@ import { chromium, _electron } from "playwright";
 import { PDFDocument } from "pdf-lib";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-const packaged = process.argv.includes("--desktop");
+const designs = tools.map(([name, design]) => {
+  assert.equal(typeof design, "string", name + " needs a custom icon");
+  assert(design.length > 0);
+  return design;
+});
+assert.equal(
+  new Set(designs).size,
+  tools.length,
+  "Every tool needs distinct artwork",
+);
+const local = process.argv.includes("--local");
+const packaged = local || process.argv.includes("--desktop");
 const browser = packaged
   ? await _electron.launch({
-      executablePath: path.resolve("release/win-unpacked/PlyPocket.exe"),
-      args: ["--user-data-dir=" + path.resolve(".smoke", "desktop-tests")],
+      executablePath: local
+        ? path.resolve("node_modules/electron/dist/electron.exe")
+        : path.resolve("release/win-unpacked/PlyPocket.exe"),
+      args: [
+        ...(local ? ["."] : []),
+        "--user-data-dir=" + path.resolve(".smoke", "desktop-tests"),
+      ],
     })
   : await chromium.launch({ channel: "chrome", timeout: 12000 });
 try {
@@ -21,7 +37,10 @@ try {
         offline: true,
         viewport: { width: 1440, height: 960 },
       });
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(10000);
+  page.on("console", (m) => {
+    if (m.type() === "error") console.log(m.text().slice(0, 300));
+  });
   const errors = [];
   page.on("pageerror", (e) => {
     errors.push(e.message);
@@ -63,12 +82,13 @@ try {
     blue = await png("blue");
   const doc = await PDFDocument.create();
   for (let i = 0; i < 5; i++) doc.addPage([100 + i, 200]);
+  doc.getPage(0).drawText("Sample", { x: 5, y: 80, size: 12 });
   const pdf = {
     name: "test.pdf",
     mimeType: "application/pdf",
     buffer: Buffer.from(await doc.save()),
   };
-  let archive;
+  let archive, animation, compressed, movie;
   const wav = Buffer.alloc(16044);
   wav.write("RIFF");
   wav.write("WAVEfmt ", 8);
@@ -90,10 +110,17 @@ try {
     buffer: Buffer.from(
       await page.evaluate(async () => {
         const c = document.createElement("canvas");
-        const stream = c.captureStream(10),
-          rec = new MediaRecorder(stream, {
-            mimeType: "video/webm;codecs=vp8",
-          });
+        const stream = c.captureStream(10);
+        const ac = new AudioContext(),
+          dest = ac.createMediaStreamDestination();
+        const source = ac.createBufferSource();
+        source.buffer = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+        source.connect(dest);
+        source.start();
+        stream.addTrack(dest.stream.getAudioTracks()[0]);
+        const rec = new MediaRecorder(stream, {
+          mimeType: "video/webm;codecs=vp8,opus",
+        });
         const chunk = new Promise(
           (r) => (rec.ondataavailable = (e) => r(e.data)),
         );
@@ -103,17 +130,35 @@ try {
           await new Promise((r) => setTimeout(r, 100));
         }
         rec.stop();
+        await ac.close();
         return Array.from(new Uint8Array(await (await chunk).arrayBuffer()));
       }),
     ),
   };
   assert.equal(await cards.count(), 5);
-  for (let i = 0; i < 23; i++) {
+  const cases = tools.map((_, i) => [i]);
+  cases.push(
+    [0, "BMP"],
+    [0, "ICO"],
+    [0, "GIF"],
+    [0, "PNG"],
+    [23, "WebM"],
+    [24, "WAV"],
+    [25, "OGG"],
+    [30, "CSV"],
+    [30, "TSV"],
+  );
+  for (const [i, choice] of cases) {
     await page.locator("#search input").fill(tools[i][0]);
     const card = page.locator('[data-tool="' + i + '"]'),
       name = await card.locator("b").innerText();
     console.log(name);
+    const illustration = await card.locator(".tile svg").innerHTML();
     await card.click();
+    assert.equal(
+      await page.locator("#panel .tile svg").innerHTML(),
+      illustration,
+    );
     let data =
       {
         "GIF maker": [red, blue],
@@ -134,14 +179,42 @@ try {
         },
         "Audio to WAV": { name: "a.wav", mimeType: "audio/wav", buffer: wav },
       }[name] || red;
-    if (name === "Video to GIF") data = video;
+    const audio = { name: "input.wav", mimeType: "audio/wav", buffer: wav };
+    if ([19, 23, 24, 26].includes(i)) data = choice === "WebM" ? movie : video;
+    if (i === 24 && choice === "WAV") data = movie;
+    if (i === 25) data = audio;
+    if (i === 27 || i === 28) data = pdf;
+    if (i === 29) data = animation;
+    if (i === 30)
+      data = choice
+        ? {
+            name: "test.json",
+            mimeType: "application/json",
+            buffer: Buffer.from('[{"a":"hello","b":"world"}]'),
+          }
+        : {
+            name: "input.csv",
+            mimeType: "text/csv",
+            buffer: Buffer.from('a,b\n"one,two",001'),
+          };
+    if (i === 32) data = compressed;
+    if (choice === "PNG")
+      data = {
+        name: "shape.svg",
+        mimeType: "image/svg+xml",
+        buffer: Buffer.from(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="30"><rect width="50" height="30" fill="red"/></svg>',
+        ),
+      };
+
     await page.locator("#tool input[type=file]").setInputFiles(data);
+    if (choice) await page.locator('input[value="' + choice + '"]').check();
     if (i === 6) await page.locator("form select").selectOption("Invert");
     if (i === 11) await page.locator("form input").fill("1, 3-5");
     await page.locator("form .primary").click();
     await page.locator("form .primary:enabled").waitFor();
     const link = page.locator(".save").first();
-    assert(await link.count(), await page.locator("#result").innerText());
+    assert(await link.count(), await page.locator("#alert").innerText());
     const filePath = path.resolve(".smoke", "sample-" + i + ".bin");
     if (packaged)
       await browser.evaluate(({ session }, dest) => {
@@ -166,7 +239,74 @@ try {
       bytes = await readFile(await download.path());
 
     assert(bytes.length > 0);
-    if ([0, 1, 2, 3, 4, 5, 6, 7, 19, 22].includes(i)) {
+    if (i === 3)
+      animation = {
+        name: "animation.gif",
+        mimeType: "image/gif",
+        buffer: bytes,
+      };
+    if (i === 23) {
+      if (choice) assert.equal(bytes.readUInt32BE(), 0x1a45dfa3);
+      else {
+        assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
+        movie = { name: "out.mp4", mimeType: "video/mp4", buffer: bytes };
+      }
+    }
+    if (i === 24 || i === 25) {
+      if (choice === "WAV") assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+      else if (choice === "OGG")
+        assert.equal(bytes.toString("ascii", 0, 4), "OggS");
+      else assert(bytes[0] === 255 || bytes.toString("ascii", 0, 3) === "ID3");
+      assert(
+        await page.evaluate(async (bytes) => {
+          const ac = new AudioContext();
+          try {
+            return (
+              (await ac.decodeAudioData(Uint8Array.from(bytes).buffer))
+                .duration > 0.4
+            );
+          } finally {
+            await ac.close();
+          }
+        }, Array.from(bytes)),
+      );
+    }
+    if (i === 26) assert.equal((await sharp(bytes).metadata()).format, "png");
+    if (i === 27 || i === 29) {
+      const images = Object.values(unzipSync(bytes));
+      assert.equal(images.length, i === 27 ? 5 : 2);
+      assert.equal((await sharp(images[0]).metadata()).format, "png");
+    }
+    if (i === 28) assert.match(bytes.toString(), /Sample/);
+    if (i === 30) {
+      if (!choice)
+        assert.deepEqual(JSON.parse(bytes), [{ a: "one,two", b: "001" }]);
+      else
+        assert(
+          bytes
+            .toString()
+            .includes(choice === "CSV" ? "hello,world" : "hello\tworld"),
+        );
+    }
+    if (i === 31)
+      compressed = {
+        name: "test.png.gz",
+        mimeType: "application/gzip",
+        buffer: bytes,
+      };
+    if (i === 32) assert.deepEqual(bytes, red.buffer);
+    if (i === 0 && choice) {
+      if (choice === "ICO") {
+        assert.equal(bytes.readUInt16LE(2), 1);
+        assert.equal((await sharp(bytes.subarray(22)).metadata()).width, 256);
+      }
+      if (choice === "BMP") assert.equal(bytes.toString("ascii", 0, 2), "BM");
+      if (choice === "GIF" || choice === "PNG")
+        assert.equal(
+          (await sharp(bytes).metadata()).format,
+          choice.toLowerCase(),
+        );
+    } else if ([0, 1, 2, 3, 4, 5, 6, 7, 19, 22].includes(i)) {
       const meta = await sharp(bytes).metadata();
       assert.equal(
         meta.format,

@@ -15,3 +15,5 @@ Maximal|Unkomprimiert|Präfix|Start|Stil|Kompakt|Dauer|Ende|Automatisch|Nur erst
 Nach Updates suchen|Suche läuft…|Du bist auf dem neuesten Stand|Neuerungen|Neue EXE speichern|Update herunterladen|Download läuft|Bereit zur Installation|Speichere deine Arbeit vor dem Schließen.|Schließen und installieren
 Download geprüft|Schließe diese Kopie und öffne die neue EXE.|Update nicht verfügbar|Erneut versuchen|Keine Duplikate gefunden.|Prüfe den Seitenbereich.|Wähle kleinere Abmessungen.|Dateilimit überschritten.|Prüfe den Zeitraum.|Zurücksetzen
 Ausgabe|Vorschau|Zu Favoriten hinzufügen|Aus Favoriten entfernen|Alle speichern|Standardqualität|Anderes Werkzeug wählen|Abbrechen|Änderungen verwerfen?|Ungespeicherte Ergebnisse gehen verloren.
+Jetzt aktualisieren|Später aktualisieren|Diese Version überspringen|Nach Dateityp suchen|Speichern als|Fotos · weißer Hintergrund|Logos und Transparenz|Kleine Dateien fürs Web|Geringere Qualität spart Platz|Dateityp wählen
+Video konvertieren|Ton aus Video|Audio konvertieren|Videobild|PDF in Bilder|PDF in Text|GIF-Einzelbilder|Tabelle konvertieren|GZIP erstellen|GZIP entpacken

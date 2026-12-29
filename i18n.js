@@ -4,6 +4,7 @@ export const names = {
   zh: "简体中文",
   hi: "हिन्दी",
   es: "Español",
+  he: "עברית",
   ar: "العربية",
   fr: "Français",
   bn: "বাংলা",
@@ -38,7 +39,7 @@ if (!Object.hasOwn(dictionaries, lang)) lang = "en";
 export function language(code = lang) {
   lang = code;
   document.documentElement.lang = lang;
-  document.documentElement.dir = ["ar", "ur", "arz"].includes(lang)
+  document.documentElement.dir = ["ar", "ur", "arz", "he"].includes(lang)
     ? "rtl"
     : "ltr";
   return lang;

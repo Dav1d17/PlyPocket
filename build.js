@@ -12,35 +12,68 @@ for (const file of readdirSync("locales").filter((f) => f.endsWith(".txt"))) {
     .split(/\r?\n/)
     .map((row) => row.split("|"));
   if (
-    rows.length !== 17 ||
+    rows.length !== 19 ||
     rows.some((row) => row.length !== 10 || row.some((s) => !s.trim()))
   )
     throw Error(file + " invalid");
   dictionaries[file.slice(0, -4)] = rows.flat();
 }
-if (Object.keys(dictionaries).length !== 20) throw Error("Missing locales");
+if (Object.keys(dictionaries).length !== 21) throw Error("Missing locales");
 write("locales/data.json", JSON.stringify(dictionaries));
-const licenses = [
-  "lucide",
-  "gifenc",
-  "fflate",
-  "pdf-lib",
-  "@pdf-lib/standard-fonts",
-  "@pdf-lib/upng",
-  "pako",
-  "tslib",
-  "@fontsource/fraunces",
-  "@fontsource-variable/dm-sans",
-]
-  .map((n) => {
-    const p = "node_modules/" + n + "/";
-    return n + "\n" + str(p + readdirSync(p).find((f) => /^license/i.test(f)));
-  })
-  .join("\n\n");
+const licenses =
+  [
+    "mediabunny",
+    "@mediabunny/mp3-encoder",
+    "papaparse",
+    "pdfjs-dist",
+    "lucide",
+    "gifenc",
+    "fflate",
+    "pdf-lib",
+    "@pdf-lib/standard-fonts",
+    "@pdf-lib/upng",
+    "pako",
+    "tslib",
+    "@fontsource/fraunces",
+    "@fontsource-variable/dm-sans",
+  ]
+    .map((n) => {
+      const p = "node_modules/" + n + "/";
+      return (
+        n + "\n" + str(p + readdirSync(p).find((f) => /^license/i.test(f)))
+      );
+    })
+    .join("\n\n") +
+  "\n\nMediabunny source: https://github.com/Vanilagy/mediabunny/tree/v1.66.8\n" +
+  ["README.md", "licenses/lame/LICENSE", "licenses/lame/COPYING"]
+    .map((file) => str("node_modules/@mediabunny/mp3-encoder/" + file))
+    .join("\n");
 const js = (
   await build({
     entryPoints: ["app.js"],
     bundle: true,
+    plugins: [
+      {
+        name: "inline-pdf-worker",
+        setup(builder) {
+          builder.onLoad(
+            { filter: /pdf\.worker\.min\.mjs$/ },
+            async (args) => ({
+              contents: (
+                await build({
+                  entryPoints: [args.path],
+                  bundle: true,
+                  write: false,
+                  format: "iife",
+                  minify: true,
+                })
+              ).outputFiles[0].text,
+              loader: "text",
+            }),
+          );
+        },
+      },
+    ],
     minify: true,
     write: false,
   })

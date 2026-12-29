@@ -9,14 +9,14 @@ import {
   Search,
   Settings,
   LockKeyhole,
-  ChevronRight,
+  Clapperboard,
   Upload,
   RefreshCw,
   X,
   ShieldCheck,
   Menu,
 } from "lucide";
-import { tools, imgs } from "./catalog.js";
+import { tools, imgs, conversions } from "./catalog.js";
 import { t, language, names, read, save } from "./i18n.js";
 
 const $ = (s) => document.querySelector(s);
@@ -41,14 +41,15 @@ const home = [0, 1, 2, 8, 3],
   types = [
     [0, House, home],
     [1, Star, []],
-    [3, Picture, [0, 8, 1, 2, 4, 5, 6, 7, 21, 22, 3]],
-    [4, Film, [3, 19, 20]],
-    ["PDF", FileText, [8, 9, 10, 11, 12]],
-    [5, Folder, [13, 14, 15, 16, 17, 18]],
+    [3, Picture, [0, 8, 1, 2, 4, 5, 6, 7, 21, 22]],
+    [4, Film, [23, 24, 25, 26, 19, 20]],
+    ["PDF", FileText, [8, 27, 28, 9, 10, 11, 12]],
+    [5, Folder, [30, 13, 14, 31, 32, 15, 16, 17, 18]],
+    [33, Clapperboard, [3, 19, 29]],
   ];
 const actions = [
   21, 23, 22, 24, 22, 22, 22, 22, 21, 25, 28, 28, 22, 27, 27, 25, 26, 26, 22,
-  21, 29, 26, 23,
+  21, 29, 26, 23, 21, 21, 21, 21, 21, 21, 21, 21, 27, 27,
 ];
 const hints = [
   "JPG · PNG · WebP",
@@ -70,13 +71,14 @@ const hints = [
   "SHA-256",
   "SHA-256",
   "JSON",
-  "MP4 · WebM → GIF",
+  "MP4 · MOV · WebM → GIF",
   "MP3 · WAV → WAV",
   "HEX",
   "PNG",
+  ...conversions.map((tool) => tool[3]),
 ];
 const keywords = [
-  "jpeg jpg png webp avif bmp",
+  "jpeg jpg png webp avif bmp gif ico icon favicon jfif svg",
   "shrink reduce optimize jpeg jpg png webp",
   "dimensions scale pixels",
   "animation gif",
@@ -99,8 +101,31 @@ const keywords = [
   "music trim",
   "hex colours",
   "exif privacy",
+  "mov to mp4 webm mkv",
+  "extract sound mp4 to mp3",
+  "music wav to mp3",
+  "snapshot screenshot thumbnail",
+  "pdf to jpg",
+  "txt",
+  "split animation",
+  "spreadsheet data",
+  "compress",
+  "decompress",
 ];
-const groups = [0, 1, 3, 4, "PDF", 5];
+const fileType = $("#fileType");
+fileType.add(new Option("", ""));
+for (const [key, extensions] of [
+  [3, "JPG JPEG PNG WEBP AVIF BMP GIF SVG ICO JFIF"],
+  [4, "MOV MP4 WEBM M4V OGV MKV"],
+  [29, "MP3 WAV OGG FLAC AAC M4A OPUS"],
+  [5, "PDF ZIP JSON TXT CSV TSV GZ TGZ"],
+]) {
+  const group = document.createElement("optgroup");
+  group.dataset.key = key;
+  for (const ext of extensions.split(" ")) group.append(new Option(ext, ext));
+  fileType.append(group);
+}
+fileType.onchange = () => render();
 let group = 0,
   filter = 20,
   queue = [],
@@ -114,11 +139,13 @@ const search = $("#search input"),
   prefs = $("#preferences"),
   api = window.desktop;
 const title = (i) => t(tools[i][0]);
+import { artwork } from "./artwork.js";
 const tile = (i) =>
   '<span class="tile c' +
-  [0, 1, 2, 3, 4, 5, 2, 3, 4, 4, 4, 4, 4, 5, 5, 1, 2, 0, 5, 3, 1, 2, 0][i] +
+  ([0, 1, 2, 3, 4, 5, 2, 3, 4, 4, 4, 4, 4, 5, 5, 1, 2, 0, 5, 3, 1, 2, 0][i] ??
+    tools[i][2]) +
   '">' +
-  icon(tools[i][1], 23) +
+  artwork(tools[i][1]) +
   "</span>";
 function accepts(i, f) {
   const a = tools[i][5],
@@ -126,14 +153,14 @@ function accepts(i, f) {
   if (!a) return true;
   if (a === imgs)
     return (
-      /^(jpe?g|webp|png|gif|avif|bmp)$/.test(ext) ||
+      /^(jpe?g|webp|png|gif|avif|bmp|svg|ico|jfif)$/.test(ext) ||
       (!!f.type && imgs.split(",").includes(f.type))
     );
   if (a.endsWith("/*"))
     return (
       f.type.startsWith(a.slice(0, -1)) ||
-      (i === 19
-        ? /^(mp4|mov|webm|m4v|ogv)$/
+      (a === "video/*"
+        ? /^(mp4|mov|webm|m4v|ogv|mkv)$/
         : /^(mp3|wav|ogg|flac|aac|m4a|opus)$/
       ).test(ext)
     );
@@ -145,6 +172,10 @@ const overLimit = (list) =>
   list.length > 500 ||
   Array.from(list).reduce((s, f) => s + f.size, 0) > 200 * 1024 * 1024;
 function navigation() {
+  $("#browse span").textContent = t(173);
+  fileType.options[0].textContent = t(179);
+  for (const opt of fileType.querySelectorAll("optgroup"))
+    opt.label = t(+opt.dataset.key);
   $("#nav").replaceChildren();
   types.forEach(([key, ic], i) => {
     if (i === 2)
@@ -155,6 +186,7 @@ function navigation() {
       icon(ic) + "<span>" + t(key) + "</span>",
       () => {
         group = i;
+        fileType.value = "";
         filter = 20;
         scrollTo(0, 0);
         search.value = "";
@@ -184,6 +216,9 @@ function render() {
   $("#nav")
     .querySelectorAll("button")
     .forEach((b, i) => b.setAttribute("aria-pressed", !q && group === i));
+  const ext = fileType.value;
+  $("#browse").hidden = !homeView;
+  grid.classList.toggle("shortcuts", homeView && !ext);
   $("#dropzone").hidden = !homeView;
   $("#queue").hidden = !queue.length;
   $("#queue").replaceChildren();
@@ -199,11 +234,11 @@ function render() {
   }
   $("h1").textContent = q
     ? t(19)
-    : queue.length && group === 0
+    : (queue.length || ext) && group === 0
       ? t(15)
       : homeView
         ? t(10)
-        : t(groups[group]);
+        : t(types[group][0]);
   let ids = types[group][2];
   if (q)
     ids = tools.flatMap(([name], i) =>
@@ -220,8 +255,10 @@ function render() {
         ? [i]
         : [],
     );
-  else if (queue.length && group === 0)
-    ids = [...home, 19, 20, 9, 10, 11, 12, 14, 18, 13, 15, 16, 17];
+  else if ((queue.length || ext) && group === 0)
+    ids = tools
+      .map((_, i) => i)
+      .sort((a, b) => Number(!!tools[b][5]) - Number(!!tools[a][5]));
   else if (group === 1)
     ids = tools.flatMap(([name], i) => (favorites.includes(name) ? [i] : []));
   if (queue.length) {
@@ -230,12 +267,20 @@ function render() {
         queue.every((f) => accepts(i, f)) &&
         (!tools[i][7] || queue.length === 1),
     );
-    if (!q && group === 0) ids = ids.slice(0, 5);
+  } else if (ext) {
+    ids = ids.filter((i) => accepts(i, { name: "." + ext, type: "" }));
   }
   const filters = $("#filters");
   filters.replaceChildren();
-  if (!q && group > 1 && ids.length) {
-    for (const k of new Set([20, ...ids.map((i) => actions[i])])) {
+  if (!q && group > 1 && group !== 6 && ids.length) {
+    const matches = (i, k) =>
+      actions[i] === k ||
+      (k === 29 && [24, 25].includes(i)) ||
+      (k === 21 && i === 20);
+    const available = new Set([20, ...ids.map((i) => actions[i])]);
+    if (ids.some((i) => [24, 25].includes(i))) available.add(29);
+    if (ids.includes(20)) available.add(21);
+    for (const k of available) {
       const b = button(filters, t(k), t(k), () => {
         filter = k;
         render();
@@ -243,7 +288,7 @@ function render() {
       });
       b.setAttribute("aria-pressed", filter === k);
     }
-    if (filter !== 20) ids = ids.filter((i) => actions[i] === filter);
+    if (filter !== 20) ids = ids.filter((i) => matches(i, filter));
   }
   grid.replaceChildren();
   if (!ids.length)
@@ -252,11 +297,9 @@ function render() {
     const name = tools[i][0],
       fav = favorites.includes(name);
     const a = document.createElement("article");
-    const desc = homeView
-      ? { 0: hints[0], 1: t(54), 2: t(55), 3: t(56), 8: hints[8] }[i]
-      : typeof hints[i] === "function"
-        ? hints[i]()
-        : hints[i];
+    const desc =
+      { 0: t(53), 1: t(54), 2: t(55), 3: t(56) }[i] ??
+      (typeof hints[i] === "function" ? hints[i]() : hints[i]);
     const card = button(
       a,
       title(i),
@@ -265,8 +308,7 @@ function render() {
         title(i) +
         '</b><small dir="auto">' +
         desc +
-        "</small></span>" +
-        icon(ChevronRight, 19),
+        "</small></span>",
       () => openTool(i),
       "card",
     );
@@ -341,6 +383,7 @@ function suggest(list) {
     $("#warning").textContent = t(157) + " · 500 / 200 MB";
     return;
   }
+  fileType.value = "";
   queue = [...list];
   search.value = "";
   filter = 20;

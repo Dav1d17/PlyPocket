@@ -1,8 +1,8 @@
-import { t } from "./i18n.js";
+import { t, read, save } from "./i18n.js";
 import { RefreshCw } from "lucide";
 export function setupUpdates({ $, api, button, dismiss, icon }) {
   const ud = $("#updateDialog");
-  let last;
+  let last, later;
   function display(s, auto = true) {
     last = s;
     const { status, version, next, progress, notes, portable } = s;
@@ -10,13 +10,16 @@ export function setupUpdates({ $, api, button, dismiss, icon }) {
       idle: [7, "check", 140],
       checking: [141],
       current: [142, "check", 140],
-      available: [143, "download", portable ? 144 : 145],
+      available: [143, "download", 170, portable ? 144 : null],
       downloading: [146],
       ready: [147, "install", 149, 148],
       saved: [150, null, 66, 151],
       error: [152, "check", 153],
     }[status];
-    const active = ["available", "ready"].includes(status);
+    const offer = status === "available";
+    const active =
+      status === "ready" ||
+      (offer && next !== later && next !== read("skipVersion", ""));
     $("#updates").innerHTML =
       icon(RefreshCw, 18) +
       (active ? t(key) : status === "downloading" ? progress + "%" : t(7));
@@ -32,8 +35,17 @@ export function setupUpdates({ $, api, button, dismiss, icon }) {
       version +
       (next ? " → " + next : "") +
       " · GitHub</p>";
-    dismiss(ud);
-    ud.querySelector(".dismiss").id = "dismiss";
+    if (!offer) {
+      dismiss(ud);
+      ud.querySelector(".dismiss").id = "dismiss";
+    }
+    ud.oncancel = offer ? () => defer(false) : null;
+    function defer(skip) {
+      later = next;
+      save("skipVersion", skip ? next : "");
+      ud.close();
+      display(s, false);
+    }
     if (next) {
       const ul = document.createElement("ul");
       for (const note of notes || []) {
@@ -58,6 +70,13 @@ export function setupUpdates({ $, api, button, dismiss, icon }) {
         () => (cmd ? api.action(cmd) : ud.close()),
         "primary",
       );
+    if (offer) {
+      const choices = document.createElement("div");
+      choices.className = "defer";
+      button(choices, t(171), t(171), () => defer(false));
+      button(choices, t(172), t(172), () => defer(true));
+      ud.append(choices);
+    }
     if (auto && active && !$("dialog[open]")) ud.showModal();
   }
   function updates() {

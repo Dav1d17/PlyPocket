@@ -46,9 +46,9 @@ async function action(command) {
       let destination;
       if (portable) {
         const choice = await dialog.showSaveDialog(win, {
-          title: "Save updated PlyPocket",
+          title: "PlyPocket",
           defaultPath: path.join(app.getPath("downloads"), asset.name),
-          filters: [{ name: "Windows executable", extensions: ["exe"] }],
+          filters: [{ name: "EXE", extensions: ["exe"] }],
         });
         if (choice.canceled) return;
         destination = choice.filePath;
@@ -118,7 +118,7 @@ else {
       minWidth: 820,
       minHeight: 620,
       autoHideMenuBar: true,
-      backgroundColor: "#f8f9f6",
+      backgroundColor: "#f7f8fc",
       webPreferences: {
         preload: path.join(__dirname, "preload.cjs"),
         contextIsolation: true,

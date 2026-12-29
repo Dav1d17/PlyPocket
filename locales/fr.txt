@@ -1,0 +1,17 @@
+Accueil|Favoris|Outils|Images|Multimédia|Fichiers|Paramètres|Mises à jour|Rechercher un outil|Traitement local
+Accès rapide|Sélectionnez un outil ou déposez des fichiers pour commencer.|Déposez vos fichiers ici|ou sélectionnez-les sur votre appareil|Parcourir|Outils suggérés|Effacer|Aucun outil trouvé|Cliquez sur une étoile pour ajouter un favori.|Résultats
+Tous|Convertir|Modifier|Optimiser|Créer|Organiser|Analyser|Archives|Pages|Audio
+Convertir une image|Compresser une image|Redimensionner|Créer un GIF|Recadrer|Tourner et retourner|Filtres|Filigrane|Images en PDF|Fusionner des PDF
+Diviser un PDF|Extraire des pages|Tourner un PDF|Créer un ZIP|Extraire un ZIP|Renommer des fichiers|Trouver les doublons|Somme de contrôle|Formater du JSON|Vidéo en GIF
+Audio en WAV|Palette de couleurs|Supprimer les métadonnées|Changer de format d’image|Réduire la taille du fichier|Modifier les dimensions|Animer une série d’images|Combiner des documents|Langue|Apparence
+Clair|Sombre|Système|Licence et crédits|Vos fichiers restent sur cet appareil.|Seules la recherche et l’installation des mises à jour utilisent GitHub.|Fermer|Ajouter des fichiers|Retirer|Monter
+Descendre|Enregistrer|Traitement…|Prêt à enregistrer|Sélectionnez au moins deux fichiers.|Sélectionnez un fichier.|Type de fichier non pris en charge|Vérifiez le fichier et les paramètres.|Plus petit|Plus grand
+Format|Qualité|Largeur max.|Original|Mode|Largeur seule|Hauteur seule|Pourcentage|Ajuster|Remplir
+Étirer|Largeur|Hauteur|Échelle|Délai entre les images|Lecture|Boucle|Une fois|Aller-retour|Inversée
+Couleurs|Proportions|Pixels personnalisés|Gauche|Haut|Rotation|Retournement|Aucun|Horizontal|Vertical
+Luminosité|Contraste|Saturation|Effet|Niveaux de gris|Sépia|Inverser|Texte|Position|En bas à droite
+Centre|En haut à gauche|Couleur|Blanc|Noir|Opacité|Page|Adapter à l’image|Compression|Standard
+Maximale|Sans compression|Préfixe|Début|Style|Compact|Durée|Fin|Auto|Première image uniquement
+Rechercher des mises à jour|Recherche…|Vous êtes à jour|Nouveautés|Enregistrer le nouvel EXE|Télécharger la mise à jour|Téléchargement|Prêt à installer|Enregistrez votre travail avant de fermer.|Fermer et installer
+Téléchargement vérifié|Fermez cette copie et ouvrez le nouvel EXE.|Mise à jour indisponible|Réessayer|Aucun doublon.|Vérifiez les numéros de page.|Réduisez les dimensions.|Limite de fichiers dépassée.|Vérifiez la plage de temps.|Réinitialiser
+Sortie|Aperçu|Ajouter aux favoris|Retirer des favoris|Tout enregistrer|Qualité par défaut|Choisir un autre outil|Annuler|Ignorer les modifications ?|Les résultats non enregistrés seront perdus.

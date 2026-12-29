@@ -1,654 +1,475 @@
-import "./desktop-ui.js";
 import {
   createElement,
-  ArrowLeftRight,
-  Minimize2,
-  Scaling,
-  Clapperboard,
-  Crop,
-  RotateCw,
-  Blend,
-  Stamp,
-  Images,
-  FilePlus2,
-  Files,
-  Split,
-  FileOutput,
-  Archive,
-  FolderOpen,
-  FilePenLine,
-  Fingerprint,
-  Braces,
-  AudioLines,
-  FileText,
-  LayoutGrid,
-  Image,
-  File,
+  House,
   Star,
-  Search,
-  ShieldCheck,
-  Moon,
-  Sun,
-  X,
-  Upload,
-  ArrowUp,
-  ArrowDown,
-  Download,
+  Image as Picture,
   Film,
-  Palette,
+  FileText,
+  Folder,
+  Search,
+  Settings,
+  LockKeyhole,
+  ChevronRight,
+  Upload,
+  RefreshCw,
+  X,
+  ShieldCheck,
+  Menu,
 } from "lucide";
-import { processFiles, size } from "./engine.js";
+import { tools, imgs } from "./catalog.js";
+import { t, language, names, read, save } from "./i18n.js";
+
 const $ = (s) => document.querySelector(s);
-function icon(i, size = 19) {
-  return createElement(i, {
+const icon = (i, size = 20) =>
+  createElement(i, {
     width: size,
     height: size,
     "stroke-width": 1.85,
     "aria-hidden": true,
   }).outerHTML;
+function button(parent, label, html, click, cls = "") {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = cls;
+  b.setAttribute("aria-label", label);
+  b.innerHTML = html;
+  b.onclick = click;
+  parent.append(b);
+  return b;
 }
-const colors = [
-  "#eae3ff #7550cf",
-  "#d5f6e6 #08865f",
-  "#dfedff #376ed4",
-  "#ffe7d3 #db641e",
-  "#ffe1ed #ce417b",
-  "#fff1c8 #af7500",
+const home = [0, 1, 2, 8, 3],
+  types = [
+    [0, House, home],
+    [1, Star, []],
+    [3, Picture, [0, 8, 1, 2, 4, 5, 6, 7, 21, 22, 3]],
+    [4, Film, [3, 19, 20]],
+    ["PDF", FileText, [8, 9, 10, 11, 12]],
+    [5, Folder, [13, 14, 15, 16, 17, 18]],
+  ];
+const actions = [
+  21, 23, 22, 24, 22, 22, 22, 22, 21, 25, 28, 28, 22, 27, 27, 25, 26, 26, 22,
+  21, 29, 26, 23,
 ];
-const imgs = "image/png,image/jpeg,image/webp,image/avif,image/bmp,image/gif";
-const format = "Format|WebP|JPEG|PNG",
-  quality = "Quality (%)|85|1|100",
-  width = "Width (px)|800|1|8192",
-  height = "Height (px)|600|1|8192",
-  fit = "Fit|Contain|Cover|Stretch",
-  pdf = "application/pdf";
-const tabs = {
-  "All tools": LayoutGrid,
-  Images: Image,
-  "GIF & media": Film,
-  PDF: FileText,
-  Files: File,
-  Favorites: Star,
-};
-const tools = [
-  [
-    "Convert image",
-    ArrowLeftRight,
-    0,
-    "Switch between JPG, PNG, WebP, and more.",
-    1,
-    imgs,
-    [format, quality],
-  ],
-  [
-    "Compress image",
-    Minimize2,
-    1,
-    "Reduce file size with adjustable quality.",
-    1,
-    imgs,
-    ["Format|Auto|JPEG|WebP", quality, "Max width (px, 0 = original)|0|0|8192"],
-  ],
-  [
-    "Resize image",
-    Scaling,
-    2,
-    "Change dimensions by pixels or percentage.",
-    1,
-    imgs,
-    [
-      "Mode|Width only|Height only|Percentage|Contain|Cover|Stretch",
-      width,
-      height,
-      "Scale (%)|50|1|500",
-    ],
-  ],
-  [
-    "GIF maker",
-    Clapperboard,
-    3,
-    "Turn a series of images into an animated GIF.",
-    2,
-    imgs,
-    [
-      "Width (px)|480|1|1600",
-      "Frame delay (ms)|200|20|60000",
-      "Playback|Loop|Once|Ping-pong|Reverse",
-      "Colors|256|128|64|32",
-    ],
-  ],
-  [
-    "Crop image",
-    Crop,
-    4,
-    "Cut out a region or crop to a preset ratio.",
-    1,
-    imgs,
-    [
-      "Ratio|1:1|16:9|4:3|3:2|9:16|Custom pixels",
-      "Left (px)|0|0|32000",
-      "Top (px)|0|0|32000",
-      width,
-      height,
-    ],
-  ],
-  [
-    "Rotate & flip",
-    RotateCw,
-    5,
-    "Rotate, mirror, or flip your images.",
-    1,
-    imgs,
-    ["Rotate|90|180|270|0", "Flip|None|Horizontal|Vertical"],
-  ],
-  [
-    "Image filters",
-    Blend,
-    0,
-    "Adjust brightness, contrast, and color.",
-    1,
-    imgs,
-    [
-      "Brightness (%)|100|0|300",
-      "Contrast (%)|100|0|300",
-      "Saturation (%)|100|0|300",
-      "Effect|None|Grayscale|Sepia|Invert",
-    ],
-  ],
-  [
-    "Watermark",
-    Stamp,
-    2,
-    "Add custom text to your images.",
-    1,
-    imgs,
-    [
-      "Text|@PlyPocket",
-      "Position|Bottom right|Center|Top left",
-      "Color|White|Black",
-      "Opacity (%)|80|1|100",
-    ],
-  ],
-  [
-    "Images to PDF",
-    Images,
-    3,
-    "Combine images into a single document.",
-    3,
-    imgs,
-    ["Page|Fit image|A4|Letter"],
-  ],
-  [
-    "Merge PDFs",
-    FilePlus2,
-    4,
-    "Join multiple PDFs in your chosen order.",
-    3,
-    pdf,
-  ],
-  [
-    "Split PDF",
-    Split,
-    0,
-    "Save each page as a separate PDF.",
-    3,
-    pdf,
-    [],
-    true,
-  ],
-  [
-    "Extract pages",
-    FileOutput,
-    1,
-    "Select and reorder PDF pages by number.",
-    3,
-    pdf,
-    ["Pages|1, 3-5"],
-    true,
-  ],
-  [
-    "Rotate PDF",
-    RotateCw,
-    2,
-    "Turn every page clockwise.",
-    3,
-    pdf,
-    ["Rotate|90|180|270"],
-  ],
-  [
-    "Create ZIP",
-    Archive,
-    5,
-    "Pack files into a compressed archive.",
-    4,
-    "",
-    ["Compression|Standard|Maximum|Store"],
-  ],
-  [
-    "Extract ZIP",
-    FolderOpen,
-    3,
-    "Unpack a ZIP and save individual files.",
-    4,
-    ".zip",
-    [],
-    true,
-  ],
-  [
-    "Rename files",
-    FilePenLine,
-    0,
-    "Batch rename with a numbered prefix.",
-    4,
-    "",
-    ["Prefix|photo", "Start|1|0|999999"],
-  ],
-  ["Find duplicates", Files, 1, "Compare file contents using SHA-256.", 4],
-  ["File checksum", Fingerprint, 2, "Calculate and save SHA-256 hashes.", 4],
-  [
-    "Format JSON",
-    Braces,
-    5,
-    "Pretty-print or minify JSON files.",
-    4,
-    ".json,.txt",
-    ["Style|2 spaces|4 spaces|Compact"],
-  ],
-  [
-    "Video to GIF",
-    Film,
-    3,
-    "Turn a short video clip into a looping GIF.",
-    2,
-    "video/*",
-    [
-      "Start (seconds)|0|0|86400",
-      "Duration (seconds)|3|1|20",
-      "Width (px)|400|1|1200",
-      "Frames per second|10|1|24",
-    ],
-    true,
-  ],
-  [
-    "Audio to WAV",
-    AudioLines,
-    4,
-    "Trim and export browser-readable audio.",
-    2,
-    "audio/*",
-    ["Start (seconds)|0|0|86400", "End (0 = full)|0|0|86400"],
-    true,
-  ],
-  [
-    "Color palette",
-    Palette,
-    1,
-    "Extract dominant colors as hex values.",
-    1,
-    imgs,
-    ["Colors|6|8|12|16"],
-    true,
-  ],
-  [
-    "Strip metadata",
-    Image,
-    3,
-    "Rebuild still images as clean PNG files.",
-    1,
-    imgs,
-  ],
+const hints = [
+  "JPG · PNG · WebP",
+  "JPG · WebP",
+  "px · %",
+  "GIF",
+  "1:1 · 4:3 · 16:9",
+  "90° · 180° · 270°",
+  () => t(110) + " · " + t(111),
+  () => t(117) + " · " + t(125),
+  "JPG · PNG · WebP → PDF",
+  "PDF + PDF → PDF",
+  "PDF → ZIP",
+  "1, 3–5",
+  "90° · 180° · 270°",
+  "ZIP",
+  "ZIP",
+  "001 · 002 · 003",
+  "SHA-256",
+  "SHA-256",
+  "JSON",
+  "MP4 · WebM → GIF",
+  "MP3 · WAV → WAV",
+  "HEX",
+  "PNG",
 ];
-let category = "All tools",
-  favorites = [],
-  current,
-  files = [],
-  urls = [],
-  generation = 0;
-function persist(k, v) {
-  try {
-    localStorage.setItem(k, v);
-  } catch {}
-}
+const keywords = [
+  "jpeg jpg png webp avif bmp",
+  "shrink reduce optimize jpeg jpg png webp",
+  "dimensions scale pixels",
+  "animation gif",
+  "trim cut",
+  "mirror",
+  "color",
+  "text logo",
+  "jpg jpeg png",
+  "join combine",
+  "separate",
+  "select",
+  "turn",
+  "pack archive",
+  "unzip unpack",
+  "batch",
+  "copies",
+  "hash sha256",
+  "prettify minify",
+  "animation clip",
+  "music trim",
+  "hex colours",
+  "exif privacy",
+];
+const groups = [0, 1, 3, 4, "PDF", 5];
+let group = 0,
+  filter = 20,
+  queue = [],
+  favorites = [];
 try {
-  favorites = JSON.parse(localStorage.favorites || "[]");
-  document.body.classList.toggle("dark", localStorage.theme === "dark");
+  favorites = JSON.parse(read("favorites", "[]"));
+  if (!Array.isArray(favorites)) favorites = [];
 } catch {}
-const theme = () =>
-  ($("#theme").innerHTML = icon(
-    document.body.classList.contains("dark") ? Sun : Moon,
-    21,
-  ));
-theme();
-$("#theme").onclick = () => {
-  document.body.classList.toggle("dark");
-  persist("theme", document.body.className);
-  theme();
-};
-$("#privacy").innerHTML =
-  icon(ShieldCheck, 20) + (window.desktop ? "Local processing" : "100% local");
-$("#close").innerHTML = icon(X, 23);
-$("#search").insertAdjacentHTML("afterbegin", icon(Search));
 const search = $("#search input"),
-  modal = $("dialog"),
-  panel = $("#panel");
-function tile([, i, c]) {
-  const [t, f] = colors[c].split(" ");
-  return (
-    '<div class="tile" style="--t:' +
-    t +
-    ";--c:" +
-    f +
-    '">' +
-    icon(i, 26) +
-    "</div>"
-  );
+  grid = $("#grid"),
+  prefs = $("#preferences"),
+  api = window.desktop;
+const title = (i) => t(tools[i][0]);
+const tile = (i) =>
+  '<span class="tile c' +
+  [0, 1, 2, 3, 4, 5, 2, 3, 4, 4, 4, 4, 4, 5, 5, 1, 2, 0, 5, 3, 1, 2, 0][i] +
+  '">' +
+  icon(tools[i][1], 23) +
+  "</span>";
+function accepts(i, f) {
+  const a = tools[i][5],
+    ext = f.name.toLowerCase().split(".").pop();
+  if (!a) return true;
+  if (a === imgs)
+    return (
+      /^(jpe?g|webp|png|gif|avif|bmp)$/.test(ext) ||
+      (!!f.type && imgs.split(",").includes(f.type))
+    );
+  if (a.endsWith("/*"))
+    return (
+      f.type.startsWith(a.slice(0, -1)) ||
+      (i === 19
+        ? /^(mp4|mov|webm|m4v|ogv)$/
+        : /^(mp3|wav|ogg|flac|aac|m4a|opus)$/
+      ).test(ext)
+    );
+  return a.startsWith(".")
+    ? a.split(",").includes("." + ext)
+    : ext === "pdf" || f.type === a;
+}
+const overLimit = (list) =>
+  list.length > 500 ||
+  Array.from(list).reduce((s, f) => s + f.size, 0) > 200 * 1024 * 1024;
+function navigation() {
+  $("#nav").replaceChildren();
+  types.forEach(([key, ic], i) => {
+    if (i === 2)
+      $("#nav").insertAdjacentHTML("beforeend", "<small>" + t(2) + "</small>");
+    const b = button(
+      $("#nav"),
+      t(key),
+      icon(ic) + "<span>" + t(key) + "</span>",
+      () => {
+        group = i;
+        filter = 20;
+        scrollTo(0, 0);
+        search.value = "";
+        render();
+        menu(false);
+      },
+    );
+    b.dataset.group = i;
+  });
+  $("#settings").innerHTML = icon(Settings) + t(6);
+  $("#privacy").innerHTML = icon(LockKeyhole, 16) + "<span>" + t(9) + "</span>";
+  $("#privacy").setAttribute("aria-label", t(9));
+  search.placeholder = t(8);
+  search.setAttribute("aria-label", t(8));
+  $("#dropzone h2").textContent = t(12);
+  $("#dropzone p").textContent = t(13);
+  $("#dropzone button").innerHTML = icon(Upload, 17) + t(14);
+  $("#close").setAttribute("aria-label", t(66));
+  $("#close").innerHTML = icon(X);
+  $("#menu").setAttribute("aria-label", t(2));
+  render();
 }
 function render() {
-  $("#tabs").replaceChildren();
-  $("#grid").replaceChildren();
-  for (const [name, i] of Object.entries(tabs)) {
-    let b = document.createElement("button");
-    b.innerHTML = icon(i, 17) + name;
-    b.className = category === name ? "active" : "";
-    b.setAttribute("aria-pressed", category === name);
-    b.onclick = () => {
-      category = name;
-      search.value = "";
+  $("#warning").textContent = "";
+  const q = search.value.trim().toLowerCase(),
+    homeView = !q && !queue.length && group === 0;
+  $("#nav")
+    .querySelectorAll("button")
+    .forEach((b, i) => b.setAttribute("aria-pressed", !q && group === i));
+  $("#dropzone").hidden = !homeView;
+  $("#queue").hidden = !queue.length;
+  $("#queue").replaceChildren();
+  if (queue.length) {
+    const summary = document.createElement("bdi");
+    summary.textContent =
+      queue[0].name + (queue.length > 1 ? " +" + (queue.length - 1) : "");
+    $("#queue").append(summary);
+    button($("#queue"), t(16), icon(X, 16) + t(16), () => {
+      queue = [];
       render();
-      $("#tabs .active").scrollIntoView({
-        block: "nearest",
-        inline: "nearest",
-      });
-    };
-    $("#tabs").append(b);
+    });
   }
-  for (const t of tools) {
-    const [name, , , desc, group] = t,
-      fav = favorites.includes(name);
-    if (
-      category !== "All tools" &&
-      !(category === "Favorites" ? fav : Object.keys(tabs)[group] === category)
-    )
-      continue;
-    if (
-      !(name + " " + desc + " " + (t[5] || ""))
+  $("h1").textContent = q
+    ? t(19)
+    : queue.length && group === 0
+      ? t(15)
+      : homeView
+        ? t(10)
+        : t(groups[group]);
+  let ids = types[group][2];
+  if (q)
+    ids = tools.flatMap(([name], i) =>
+      [
+        name,
+        title(i),
+        keywords[i],
+        t(actions[i]),
+        hints[i] instanceof Function ? hints[i]() : hints[i],
+      ]
+        .join(" ")
         .toLowerCase()
-        .includes(search.value.trim().toLowerCase())
-    )
-      continue;
-    let a = document.createElement("article");
-    a.innerHTML =
-      tileCard(t) +
-      '<button class="star" aria-label="Favorite ' +
-      name +
-      '" aria-pressed="' +
-      fav +
-      '">' +
-      icon(Star) +
-      "</button>";
-    a.firstChild.onclick = () => openTool(t);
-    a.lastChild.onclick = () => {
-      favorites = fav
-        ? favorites.filter((x) => x !== name)
-        : [...favorites, name];
-      persist("favorites", JSON.stringify(favorites));
-      render();
-    };
-    $("#grid").append(a);
+        .includes(q)
+        ? [i]
+        : [],
+    );
+  else if (queue.length && group === 0)
+    ids = [...home, 19, 20, 9, 10, 11, 12, 14, 18, 13, 15, 16, 17];
+  else if (group === 1)
+    ids = tools.flatMap(([name], i) => (favorites.includes(name) ? [i] : []));
+  if (queue.length) {
+    ids = ids.filter(
+      (i) =>
+        queue.every((f) => accepts(i, f)) &&
+        (!tools[i][7] || queue.length === 1),
+    );
+    if (!q && group === 0) ids = ids.slice(0, 5);
   }
-  if (!$("#grid").children.length)
-    $("#grid").textContent =
-      category === "Favorites" && !favorites.length
-        ? "Star a tool to save it here."
-        : "No matching tools.";
+  const filters = $("#filters");
+  filters.replaceChildren();
+  if (!q && group > 1 && ids.length) {
+    for (const k of new Set([20, ...ids.map((i) => actions[i])])) {
+      const b = button(filters, t(k), t(k), () => {
+        filter = k;
+        render();
+        $("#filters [aria-pressed=true]").focus();
+      });
+      b.setAttribute("aria-pressed", filter === k);
+    }
+    if (filter !== 20) ids = ids.filter((i) => actions[i] === filter);
+  }
+  grid.replaceChildren();
+  if (!ids.length)
+    grid.textContent = group === 1 && !q && !queue.length ? t(18) : t(17);
+  for (const i of ids) {
+    const name = tools[i][0],
+      fav = favorites.includes(name);
+    const a = document.createElement("article");
+    const desc = homeView
+      ? { 0: hints[0], 1: t(54), 2: t(55), 3: t(56), 8: hints[8] }[i]
+      : typeof hints[i] === "function"
+        ? hints[i]()
+        : hints[i];
+    const card = button(
+      a,
+      title(i),
+      tile(i) +
+        "<span><b>" +
+        title(i) +
+        '</b><small dir="auto">' +
+        desc +
+        "</small></span>" +
+        icon(ChevronRight, 19),
+      () => openTool(i),
+      "card",
+    );
+    card.dataset.tool = i;
+    const star = button(
+      a,
+      t(fav ? 163 : 162) + " · " + title(i),
+      icon(Star, 18),
+      () => {
+        favorites = fav
+          ? favorites.filter((x) => x !== name)
+          : [...favorites, name];
+        save("favorites", JSON.stringify(favorites));
+        render();
+        (
+          $('#grid [data-tool="' + i + '"] + button') ||
+          $(".star") ||
+          $("#nav [aria-pressed=true]")
+        )?.focus();
+      },
+      "star",
+    );
+    star.setAttribute("aria-pressed", fav);
+    star.title = star.getAttribute("aria-label");
+    grid.append(a);
+  }
 }
-function tileCard(t) {
-  return (
-    '<button class="card">' +
-    tile(t) +
-    "<b>" +
-    t[0] +
-    "</b><span>" +
-    t[3] +
-    "</span></button>"
-  );
+$("#search").insertAdjacentHTML("afterbegin", icon(Search, 18));
+$("header").insertAdjacentHTML(
+  "afterbegin",
+  '<button id="menu">' + icon(Menu) + "</button>",
+);
+function menu(on) {
+  document.body.classList.toggle("menu", on);
+  $("#menu").setAttribute("aria-expanded", on);
 }
-search.oninput = render;
-render();
+menu(false);
+$("#menu").onclick = () => menu(!document.body.classList.contains("menu"));
+$("main").addEventListener(
+  "click",
+  (e) => {
+    if (
+      document.body.classList.contains("menu") &&
+      !e.target.closest("#menu")
+    ) {
+      e.stopPropagation();
+      e.preventDefault();
+      menu(false);
+    }
+  },
+  true,
+);
+search.oninput = () => {
+  scrollTo(0, 0);
+  render();
+};
 document.onkeydown = (e) => {
-  if (!modal.open && e.key === "/" && document.activeElement !== search) {
+  if ($("dialog[open]")) return;
+  if (e.key === "Escape") menu(false);
+  if (
+    (e.key === "/" && document.activeElement !== search) ||
+    (e.ctrlKey && e.key.toLowerCase() === "k")
+  ) {
     e.preventDefault();
     search.focus();
+    search.select();
   }
 };
-$("#privacy").onclick = () => {
-  panel.innerHTML =
-    icon(ShieldCheck, 36) +
-    "<h2>On your device</h2><p>Files are processed in browser memory. No uploads, analytics, or remote libraries. Only favorites and theme preferences are saved by the app. Downloads stay wherever you save them.</p><p>Keep the HTML file to use the entire toolbox offline. The GitHub link opens an external site only when clicked.</p>";
-  if (window.desktop)
-    panel.querySelector("p:last-child").textContent =
-      "The desktop app contacts GitHub on launch to check for updates. Downloads start only when you request them. All tools work offline.";
-  modal.showModal();
-};
-$("#legal").onclick = () => {
-  panel.innerHTML = "<h2>License & credits</h2><pre></pre>";
-  $("pre").textContent = $("#terms").content.textContent;
-  modal.showModal();
-};
-$("#close").onclick = () => modal.close();
-function clear() {
-  generation++;
-  urls.forEach((u) => URL.revokeObjectURL(u));
-  urls = [];
+function suggest(list) {
+  if (!list.length) return;
+  if (overLimit(list)) {
+    $("#warning").textContent = t(157) + " · 500 / 200 MB";
+    return;
+  }
+  queue = [...list];
+  search.value = "";
+  filter = 20;
+  group = 0;
+  render();
+  $(".card")?.focus();
 }
-function url(f) {
-  const u = URL.createObjectURL(f);
-  urls.push(u);
-  return u;
-}
-modal.onclose = () => {
-  clear();
-  files = [];
-  panel.replaceChildren();
+$("#dropzone").onclick = (e) => {
+  if (e.target !== $("#choose")) $("#choose").click();
 };
-function field(spec) {
-  const [name, ...values] = spec.split("|");
-  return (
-    "<label>" +
-    name +
-    (values.length === 1
-      ? '<input required maxlength="120" value="' + values[0] + '">'
-      : (/^\d+$/.test(values[0]) &&
-            values.length === 3 &&
-            +values[1] < +values[0] &&
-            +values[2] > +values[0]) ||
-          (values[1] === "0" && values.length === 3)
-        ? '<input type="number" required min="' +
-          values[1] +
-          '" max="' +
-          values[2] +
-          '" value="' +
-          values[0] +
-          '">'
-        : "<select>" +
-          values.map((x) => "<option>" + x + "</option>").join("") +
-          "</select>") +
-    "</label>"
+$("#choose").onchange = (e) => {
+  suggest([...e.target.files]);
+  e.target.value = "";
+};
+document.ondragover = (e) => {
+  e.preventDefault();
+  if (!$("dialog[open]")) $("#dropzone").classList.add("over");
+};
+document.ondragleave = (e) => {
+  if (!e.relatedTarget) $("#dropzone").classList.remove("over");
+};
+document.ondrop = (e) => {
+  e.preventDefault();
+  $("#dropzone").classList.remove("over");
+  if (!$("dialog[open]")) suggest([...e.dataTransfer.files]);
+};
+const scheme = matchMedia("(prefers-color-scheme: dark)");
+function theme() {
+  const mode = read("theme", "light");
+  document.body.classList.toggle(
+    "dark",
+    mode === "dark" || (mode === "system" && scheme.matches),
   );
 }
-function openTool(t) {
-  current = t;
-  const [name, , , desc, , accept = "", options = [], single] = t;
-  panel.innerHTML =
-    tile(t) +
-    "<h2>" +
-    name +
-    "</h2><p>" +
-    desc +
-    (accept === imgs ? " Uses still frames only." : "") +
-    '</p><input hidden type="file" accept="' +
-    accept +
-    '" ' +
-    (single ? "" : "multiple") +
-    '><button class="drop">' +
-    icon(Upload) +
-    "Drop " +
-    (single ? "a file" : "files") +
-    ' or click to browse</button><div id="list"></div><form>' +
-    options.map(field).join("") +
-    "<button disabled>" +
-    name +
-    '</button></form><div role="status" id="result"></div>';
-  const picker = $("[type=file]"),
-    drop = $(".drop"),
-    form = $("form");
-  drop.onclick = () => picker.click();
-  function add(list) {
-    if (!list.length) return;
-    files = single ? [list[0]] : [...files, ...list];
-    refresh();
-  }
-  picker.onchange = () => {
-    add(picker.files);
-    picker.value = "";
-  };
-  drop.ondragover = (e) => {
-    e.preventDefault();
-    drop.classList.add("over");
-  };
-  drop.ondragleave = () => drop.classList.remove("over");
-  drop.ondrop = (e) => {
-    e.preventDefault();
-    drop.ondragleave();
-    add(e.dataTransfer.files);
-  };
-  form.oninput = () => {
-    refresh();
-    const [mode, w, h, s] = form.elements;
-    if (name === "Resize image") {
-      const m = mode.value;
-      w.parentElement.hidden = ["Height only", "Percentage"].includes(m);
-      h.parentElement.hidden = ["Width only", "Percentage"].includes(m);
-      s.parentElement.hidden = m !== "Percentage";
-    }
-    if (name === "Crop image")
-      for (const l of form.querySelectorAll("label:not(:first-child)"))
-        l.hidden = mode.value !== "Custom pixels";
-    if (name === "Convert image") w.parentElement.hidden = mode.value === "PNG";
-    for (const el of form.querySelectorAll("input"))
-      el.disabled = el.parentElement.hidden;
-  };
-  form.oninput();
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    refresh();
-    const id = generation,
-      result = $("#result"),
-      submit = $("form button");
-    submit.disabled = true;
-    result.textContent = "Processing locally…";
-    try {
-      await new Promise((r) => setTimeout(r, 25));
-      if (id !== generation) return;
-      const output = await processFiles(
-        name,
-        [...files],
-        Array.from(form.elements, (x) => x.value),
-        () => generation !== id,
-      );
-      if (id !== generation) return;
-      result.replaceChildren();
-      if (name === "Compress image") {
-        const before = files.reduce((n, f) => n + f.size, 0),
-          after = output
-            .filter((f) => f.type !== "application/zip")
-            .reduce((n, f) => n + f.size, 0);
-        result.textContent =
-          size(before) +
-          " → " +
-          size(after) +
-          " · " +
-          (after === before
-            ? "Same size"
-            : Math.abs(100 - (after / before) * 100).toFixed(1) +
-              "% " +
-              (after > before ? "larger — try lower quality" : "smaller"));
-      }
-      for (const [index, f] of output.entries()) {
-        const u = url(f);
-        if (!index && /^image\/(gif|jpeg|png|webp)$/.test(f.type)) {
-          const img = new ImageElement();
-          img.src = u;
-          result.append(img);
-        }
-        if (f.type === "audio/wav") {
-          const a = document.createElement("audio");
-          a.src = u;
-          a.controls = true;
-          result.append(a);
-        }
-        if (f.type === "text/plain") {
-          const p = document.createElement("pre");
-          p.textContent = await f.text();
-          result.append(p);
-        }
-        const a = document.createElement("a");
-        a.className = "row save";
-        a.href = u;
-        a.download = f.name;
-        a.innerHTML = icon(Download);
-        a.append(f.name + " · " + size(f.size));
-        result.append(a);
-      }
-      result.scrollIntoView({ block: "nearest" });
-    } catch (err) {
-      if (id === generation)
-        result.textContent = "Could not finish. " + err.message;
-    } finally {
-      if (id === generation) submit.disabled = false;
-    }
-  };
-  modal.showModal();
+scheme.onchange = theme;
+theme();
+function dismiss(d) {
+  button(d, t(66), icon(X), () => d.close(), "dismiss");
 }
-const ImageElement = window.Image;
-function refresh() {
-  clear();
-  $("#result").replaceChildren();
-  $("#list").replaceChildren();
-  $("form button").disabled = !files.length;
-  files.forEach((f, i) => {
-    let row = document.createElement("div");
-    row.className = "row";
-    if (current[5] === imgs) {
-      let img = new ImageElement();
-      img.src = url(f);
-      img.onload = () =>
-        (row.querySelector("small").textContent +=
-          " · " + img.naturalWidth + "×" + img.naturalHeight);
-      row.append(img);
-    }
-    let span = document.createElement("span");
-    span.textContent = f.name;
-    row.append(span);
-    let small = document.createElement("small");
-    small.textContent = size(f.size);
-    row.append(small);
-    for (const [label, ic, d] of [
-      ["Move up", ArrowUp, -1],
-      ["Move down", ArrowDown, 1],
-      ["Remove", X, 0],
-    ]) {
-      if (!files[i + d]) continue;
-      let b = document.createElement("button");
-      b.innerHTML = icon(ic, 16);
-      b.setAttribute("aria-label", label);
-      b.onclick = () => {
-        if (d) [files[i], files[i + d]] = [files[i + d], files[i]];
-        else files.splice(i, 1);
-        refresh();
-      };
-      row.append(b);
-    }
-    $("#list").append(row);
+function about(legal) {
+  const d = $("#details");
+  d.innerHTML = '<h2 id="info">' + t(legal ? 63 : 9) + "</h2>";
+  if (legal) {
+    const p = document.createElement("pre");
+    p.textContent = $("#terms").content.textContent;
+    p.dir = "ltr";
+    d.append(p);
+  } else
+    d.insertAdjacentHTML(
+      "beforeend",
+      "<p>" + t(64) + "</p>" + (api ? "<p>" + t(65) + "</p>" : ""),
+    );
+  dismiss(d);
+  d.showModal();
+}
+$("#privacy").onclick = () => about(false);
+function setting(label, id, values, value, change) {
+  const l = document.createElement("label");
+  l.textContent = label;
+  const s = document.createElement("select");
+  s.id = id;
+  for (const [k, v] of Object.entries(values)) s.add(new Option(v, k));
+  s.value = value;
+  s.onchange = () => {
+    save(id, s.value);
+    change?.(s.value);
+  };
+  l.append(s);
+  prefs.append(l);
+}
+function settings() {
+  menu(false);
+  prefs.innerHTML = '<h2 id="prefs">' + t(6) + "</h2>";
+  dismiss(prefs);
+  setting(t(58), "language", names, language(), (code) => {
+    language(code);
+    navigation();
+    settings();
+    $("#language").focus();
+    refresh();
   });
+  setting(
+    t(59),
+    "theme",
+    { light: t(60), dark: t(61), system: t(62) },
+    read("theme", "light"),
+    theme,
+  );
+  setting(
+    t(165) + " · JPG / WebP",
+    "quality",
+    Object.fromEntries(
+      [50, 60, 70, 75, 80, 85, 90, 95, 100].map((n) => [n, n + "%"]),
+    ),
+    read("quality", "85"),
+  );
+  prefs.insertAdjacentHTML(
+    "beforeend",
+    "<hr><p>" + t(64) + " " + (api ? t(65) : "") + "</p>",
+  );
+  if (api) button(prefs, t(7), icon(RefreshCw, 17) + t(7), updates);
+  button(prefs, t(63), icon(ShieldCheck, 17) + t(63), () => about(true));
+  prefs.insertAdjacentHTML(
+    "beforeend",
+    "<footer>" +
+      $("#version").content.textContent +
+      ' <a href="https://github.com/Dav1d17/PlyPocket" target="_blank" rel="noreferrer">GitHub ↗</a></footer>',
+  );
+  if (!prefs.open) prefs.showModal();
+}
+$("#settings").onclick = settings;
+import { setupUpdates } from "./desktop-ui.js";
+const { updates, display, refresh } = setupUpdates({
+  $,
+  api,
+  button,
+  dismiss,
+  icon,
+});
+navigation();
+if (api) {
+  $("#updates").hidden = false;
+  $("#updates").onclick = updates;
+  api.listen(display);
+  api.action("status").then((s) => {
+    if (s) display(s);
+  });
+}
+import { open } from "./tool-ui.js";
+function openTool(i) {
+  open(i, { queue, accepts, overLimit, button, icon, tile });
 }

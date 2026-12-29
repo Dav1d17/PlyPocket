@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 import { videoGif } from "./video.js";
 import { PDFDocument, degrees } from "pdf-lib";
 import { zipSync, unzipSync } from "fflate";
@@ -11,7 +12,7 @@ export const size = (n) =>
       : (n / 1048576).toFixed(2) + " MB";
 const output = (data, name, type = "application/octet-stream") =>
   new File([data], name, { type });
-const stem = (f) => f.name.replace(/\.[^.]+$/, "");
+const stem = (f) => f.name.replace(/\.[^.]+$/, "") || f.name;
 function check(ok, message) {
   if (!ok) throw Error(message);
 }
@@ -262,6 +263,7 @@ async function docs(name, files, [option]) {
           from >= 1 && from <= to && to <= src.getPageCount(),
           "Check the range. This PDF has " + src.getPageCount() + " pages.",
         );
+        check(indices.length + to - from + 1 <= 500, "Select up to 500 pages.");
         for (let i = from; i <= to; i++) indices.push(i - 1);
       }
     }
@@ -289,6 +291,32 @@ async function docs(name, files, [option]) {
   return results.length
     ? results
     : [output(await doc.save(), "document.pdf", "application/pdf")];
+}
+// Preserve numeric tokens, key order and repeated keys. Parsing validates syntax only.
+function formatJson(source, spaces) {
+  JSON.parse(source);
+  let depth = 0,
+    previous = "",
+    out = "";
+  const newline = () => (spaces ? "\n" + " ".repeat(depth * spaces) : "");
+  for (const [token] of source.matchAll(
+    /"(?:\\.|[^"\\])*"|[^\s"{}\[\],:]+|[{}\[\],:]/g,
+  )) {
+    const end = token === "}" || token === "]";
+    if (end) depth--;
+    if (
+      previous === "," ||
+      (!end && (previous === "[" || previous === "{")) ||
+      (end && previous !== "[" && previous !== "{")
+    )
+      out += newline();
+    out += token;
+    if (token === ":" && spaces) out += " ";
+    if (token === "[" || token === "{") depth++;
+    check(depth <= 512 && out.length <= 50000000, "Output limit exceeded.");
+    previous = token;
+  }
+  return out;
 }
 function unique(files) {
   const seen = new Set();
@@ -386,6 +414,7 @@ export async function processFiles(name, files, options, cancel) {
       case "Extract ZIP": {
         let total = 0,
           count = 0;
+        const paths = new Set();
         const entries = unzipSync(
           new Uint8Array(await files[0].arrayBuffer()),
           {
@@ -395,7 +424,13 @@ export async function processFiles(name, files, options, cancel) {
                   ++count <= 500,
                 "Archive exceeds 500 entries or 200 MB.",
               );
-              return !e.name.endsWith("/") && e.name !== "__proto__";
+              if (e.name.endsWith("/")) return false;
+              check(
+                !paths.has(e.name) && e.name !== "__proto__",
+                "Duplicate or unsupported ZIP path",
+              );
+              paths.add(e.name);
+              return true;
             },
           },
         );
@@ -433,19 +468,13 @@ export async function processFiles(name, files, options, cancel) {
           .filter(([, list]) => name === "File checksum" || list.length > 1)
           .map(([hash, list]) => hash + "\n" + list.join("\n"))
           .join("\n\n");
-        return [
-          output(text || "No duplicates found.", "report.txt", "text/plain"),
-        ];
+        return [output(text || t(154), "report.txt", "text/plain")];
       }
       case "Format JSON":
         for (const f of files)
           results.push(
             output(
-              JSON.stringify(
-                JSON.parse(await f.text()),
-                null,
-                parseInt(a) || 0,
-              ),
+              formatJson(await f.text(), parseInt(a) || 0),
               stem(f) + "-formatted.json",
               "application/json",
             ),
@@ -454,7 +483,12 @@ export async function processFiles(name, files, options, cancel) {
       default:
         for (const f of files) {
           check(!cancel(), "Canceled.");
-          results.push(await transform(name, f, options));
+          try {
+            results.push(await transform(name, f, options));
+          } catch (e) {
+            e.fileName = f.name;
+            throw e;
+          }
         }
     }
   results = unique(results);

@@ -14,17 +14,17 @@ try {
   await page.goto(new URL("PlyPocket.html", import.meta.url).href);
   await page.evaluate(() => {
     const logo = document.querySelector("strong"),
-      hero = document.querySelector("section svg");
+      hero = document.querySelector("#art svg");
     document.body.className = "";
     document.body.replaceChildren(logo, hero);
     document.body.insertAdjacentHTML(
       "beforeend",
-      '<h1>Your file<br><em>playground</em></h1><p>23 tools for images, GIFs, PDFs and more.<br>All on your computer.</p><div class="tags">WINDOWS 10 / 11 &nbsp; &nbsp; • &nbsp; &nbsp; x64 &nbsp; &nbsp; • &nbsp; &nbsp; WORKS OFFLINE</div>',
+      '<h1>File tools.<br><em>All local.</em></h1><p>23 tools for images, GIFs, PDFs and more.<br>Available in 20 languages.</p><div class="tags">WINDOWS 10 / 11 &nbsp; &nbsp; • &nbsp; &nbsp; x64 &nbsp; &nbsp; • &nbsp; &nbsp; WORKS OFFLINE</div>',
     );
   });
   await page.addStyleTag({
     content:
-      "body{background:radial-gradient(#368e6420 1.4px,transparent 1.5px) 0 0/20px 20px,#d9f7e7;color:#112e24;padding:58px 82px}strong{font-size:38px;gap:13px}strong svg{width:58px}body>svg{position:absolute;right:26px;top:130px;width:630px;transform:rotate(-4deg)}h1{font-size:106px;line-height:.99;margin:52px 0 30px}p{font-size:28px;color:#365749;line-height:1.4}.tags{font-size:16px;font-weight:800;letter-spacing:2px;margin-top:45px;color:#087956}",
+      "body{background:radial-gradient(#cccfff .9px,transparent 1px) 0 0/20px 20px,#f3f4ff;color:#171d3a;padding:42px 82px}strong{font-size:40px;gap:14px;padding:0}strong svg{width:54px}body>svg{position:absolute;right:20px;top:81px;width:610px}body h1{font-size:108px;line-height:1;letter-spacing:-6px!important;font-weight:800;margin:35px 0 28px}em{font-style:normal;color:#514ce6}p{font-size:28px;line-height:1.4}.tags{font-size:16px;font-weight:800;letter-spacing:2px;margin-top:45px;color:#514ce6}",
   });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: "cover.png" });

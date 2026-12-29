@@ -1,0 +1,17 @@
+Trang chủ|Yêu thích|Hộp công cụ|Hình ảnh|Đa phương tiện|Tệp|Cài đặt|Cập nhật|Tìm công cụ|Xử lý trên thiết bị
+Bắt đầu nhanh|Chọn công cụ hoặc thả tệp để bắt đầu.|Thả tệp vào đây|hoặc chọn tệp từ thiết bị của bạn|Duyệt tệp|Công cụ gợi ý|Xóa|Không có công cụ phù hợp|Nhấn vào ngôi sao bên cạnh công cụ để lưu ở đây.|Kết quả tìm kiếm
+Tất cả|Chuyển đổi|Chỉnh sửa|Tối ưu|Tạo|Sắp xếp|Kiểm tra|Tệp nén|Trang|Âm thanh
+Đổi định dạng ảnh|Nén ảnh|Đổi kích thước ảnh|Tạo GIF|Cắt ảnh|Xoay và lật|Bộ lọc ảnh|Chèn hình mờ|Ảnh sang PDF|Gộp PDF
+Tách PDF|Trích xuất trang|Xoay PDF|Tạo ZIP|Giải nén ZIP|Đổi tên tệp|Tìm tệp trùng lặp|Mã kiểm tra tệp|Định dạng JSON|Video sang GIF
+Âm thanh sang WAV|Bảng màu|Xóa siêu dữ liệu|Thay đổi định dạng ảnh|Giảm dung lượng tệp|Thay đổi kích thước|Tạo ảnh động từ chuỗi ảnh|Gộp tài liệu|Ngôn ngữ|Giao diện
+Sáng|Tối|Theo hệ thống|Giấy phép và ghi công|Tệp của bạn luôn ở trên thiết bị này.|Ứng dụng chỉ kết nối với GitHub để kiểm tra và tải bản cập nhật.|Đóng|Thêm tệp|Loại bỏ|Di chuyển lên
+Di chuyển xuống|Lưu|Đang xử lý…|Sẵn sàng lưu|Chọn ít nhất hai tệp.|Chọn một tệp.|Loại tệp không được hỗ trợ|Kiểm tra tệp và cài đặt.|Nhỏ hơn|Lớn hơn
+Định dạng|Chất lượng|Chiều rộng tối đa|Gốc|Chế độ|Chỉ chiều rộng|Chỉ chiều cao|Phần trăm|Vừa khung|Phủ kín
+Kéo giãn|Chiều rộng|Chiều cao|Tỷ lệ|Độ trễ giữa các khung hình|Phát|Lặp lại|Một lần|Xuôi rồi ngược|Đảo ngược
+Màu sắc|Tỷ lệ khung hình|Tùy chỉnh theo pixel|Trái|Trên|Xoay|Lật|Không|Ngang|Dọc
+Độ sáng|Độ tương phản|Độ bão hòa|Hiệu ứng|Thang xám|Nâu đỏ|Đảo màu|Văn bản|Vị trí|Dưới cùng bên phải
+Giữa|Trên cùng bên trái|Màu|Trắng|Đen|Độ mờ đục|Trang|Vừa với ảnh|Nén|Tiêu chuẩn
+Tối đa|Không nén|Tiền tố|Bắt đầu|Kiểu|Thu gọn|Thời lượng|Kết thúc|Tự động|Chỉ khung hình đầu tiên
+Kiểm tra cập nhật|Đang kiểm tra…|Bạn đang dùng phiên bản mới nhất|Có gì mới|Lưu tệp EXE mới|Tải bản cập nhật|Đang tải xuống|Sẵn sàng cài đặt|Lưu công việc trước khi đóng.|Đóng và cài đặt
+Đã xác minh tệp tải xuống|Đóng phiên bản này và mở tệp EXE mới.|Không thể cập nhật|Thử lại|Không tìm thấy tệp trùng lặp.|Kiểm tra phạm vi trang.|Chọn kích thước nhỏ hơn.|Đã vượt quá giới hạn tệp.|Kiểm tra khoảng thời gian.|Đặt lại
+Kết quả|Xem trước|Thêm vào mục yêu thích|Xóa khỏi mục yêu thích|Lưu tất cả|Chất lượng mặc định|Chọn công cụ khác|Hủy|Bỏ thay đổi?|Bạn sẽ mất các kết quả chưa lưu.

@@ -1,0 +1,17 @@
+Beranda|Favorit|Kotak alat|Gambar|Media|File|Pengaturan|Pembaruan|Cari alat|Pemrosesan lokal
+Mulai cepat|Pilih alat atau letakkan file untuk memulai.|Letakkan file di sini|atau pilih file dari perangkat Anda|Telusuri file|Alat yang disarankan|Bersihkan|Tidak ada alat yang cocok|Klik bintang pada alat untuk menyimpannya di sini.|Hasil pencarian
+Semua|Konversi|Edit|Optimalkan|Buat|Atur|Periksa|Arsip|Halaman|Audio
+Konversi gambar|Kompres gambar|Ubah ukuran gambar|Buat GIF|Pangkas gambar|Putar dan balik|Filter gambar|Tanda air|Gambar ke PDF|Gabungkan PDF
+Pisahkan PDF|Ekstrak halaman|Putar PDF|Buat ZIP|Ekstrak ZIP|Ganti nama file|Cari file duplikat|Checksum file|Format JSON|Video ke GIF
+Audio ke WAV|Palet warna|Hapus metadata|Ubah format gambar|Perkecil ukuran file|Ubah dimensi|Buat animasi dari rangkaian gambar|Gabungkan dokumen|Bahasa|Tampilan
+Terang|Gelap|Ikuti sistem|Lisensi dan kredit|File Anda tetap di perangkat ini.|Aplikasi hanya terhubung ke GitHub untuk memeriksa dan mengunduh pembaruan.|Tutup|Tambah file|Hapus dari daftar|Pindah ke atas
+Pindah ke bawah|Simpan|Memproses…|Siap disimpan|Pilih setidaknya dua file.|Pilih satu file.|Jenis file tidak didukung|Periksa file dan pengaturan.|Lebih kecil|Lebih besar
+Format|Kualitas|Lebar maksimum|Asli|Mode|Lebar saja|Tinggi saja|Persentase|Muat seluruh gambar|Penuhi bingkai
+Regangkan|Lebar|Tinggi|Skala|Jeda antarbingkai|Pemutaran|Ulangi|Sekali|Bolak-balik|Mundur
+Warna|Rasio|Piksel khusus|Kiri|Atas|Putar|Balik|Tidak ada|Horizontal|Vertikal
+Kecerahan|Kontras|Saturasi|Efek|Skala abu-abu|Sepia|Balik warna|Teks|Posisi|Kanan bawah
+Tengah|Kiri atas|Warna|Putih|Hitam|Opasitas|Halaman|Sesuaikan dengan gambar|Kompresi|Standar
+Maksimum|Tanpa kompresi|Awalan|Mulai|Gaya|Ringkas|Durasi|Akhir|Otomatis|Bingkai pertama saja
+Periksa pembaruan|Memeriksa…|Anda menggunakan versi terbaru|Yang baru|Simpan EXE baru|Unduh pembaruan|Mengunduh|Siap dipasang|Simpan pekerjaan Anda sebelum menutup aplikasi.|Tutup dan pasang
+Unduhan terverifikasi|Tutup salinan ini dan buka file EXE baru.|Pembaruan tidak tersedia|Coba lagi|Tidak ada duplikat yang ditemukan.|Periksa rentang halaman.|Pilih dimensi yang lebih kecil.|Batas file terlampaui.|Periksa rentang waktu.|Atur ulang
+Hasil|Pratinjau|Tambahkan ke favorit|Hapus dari favorit|Simpan semua|Kualitas bawaan|Pilih alat lain|Batal|Buang perubahan?|Hasil yang belum disimpan akan hilang.

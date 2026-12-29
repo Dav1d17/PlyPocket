@@ -1,0 +1,17 @@
+Ana sayfa|Favoriler|Araç kutusu|Görseller|Medya|Dosyalar|Ayarlar|Güncellemeler|Araç ara|Yerel işleme
+Hızlı başlangıç|Başlamak için bir araç seçin veya dosyaları sürükleyip bırakın.|Dosyaları buraya bırakın|veya cihazınızdan dosya seçin|Dosyalara göz at|Önerilen araçlar|Temizle|Eşleşen araç yok|Bir aracı buraya kaydetmek için yıldızına tıklayın.|Arama sonuçları
+Tümü|Dönüştür|Düzenle|İyileştir|Oluştur|Organize et|İncele|Arşivler|Sayfalar|Ses
+Görsel dönüştür|Görsel sıkıştır|Görseli boyutlandır|GIF oluştur|Görseli kırp|Döndür ve çevir|Görsel filtreleri|Filigran|Görselleri PDF yap|PDF birleştir
+PDF böl|Sayfaları ayıkla|PDF döndür|ZIP oluştur|ZIP ayıkla|Dosyaları yeniden adlandır|Yinelenen dosyaları bul|Dosya sağlama toplamı|JSON biçimlendir|Videoyu GIF yap
+Sesi WAV'a dönüştür|Renk paleti|Üst verileri kaldır|Görselin biçimini değiştir|Dosya boyutunu küçült|Boyutları değiştir|Bir dizi görseli hareketlendir|Belgeleri birleştir|Dil|Görünüm
+Açık|Koyu|Sistem|Lisans ve katkıda bulunanlar|Dosyalarınız bu cihazda kalır.|GitHub'a yalnızca güncellemeleri denetlemek ve indirmek için bağlanılır.|Kapat|Dosya ekle|Kaldır|Yukarı taşı
+Aşağı taşı|Kaydet|İşleniyor…|Kaydetmeye hazır|En az iki dosya seçin.|Tek bir dosya seçin.|Desteklenmeyen dosya türü|Dosyayı ve ayarları kontrol edin.|Daha küçük|Daha büyük
+Biçim|Kalite|En fazla genişlik|Özgün|Mod|Yalnızca genişlik|Yalnızca yükseklik|Yüzde|Sığdır|Kapla
+Esnet|Genişlik|Yükseklik|Ölçek|Kare gecikmesi|Oynatma|Döngü|Bir kez|İleri geri|Tersten
+Renkler|En boy oranı|Özel piksel değerleri|Sol|Üst|Döndür|Çevir|Yok|Yatay|Dikey
+Parlaklık|Kontrast|Doygunluk|Efekt|Gri tonlama|Sepya|Renkleri ters çevir|Metin|Konum|Sağ alt
+Orta|Sol üst|Renk|Beyaz|Siyah|Opaklık|Sayfa|Görsele sığdır|Sıkıştırma|Standart
+En yüksek|Sıkıştırma yok|Ön ek|Başlangıç|Stil|Kompakt|Süre|Bitiş|Otomatik|Yalnızca ilk kare
+Güncellemeleri denetle|Denetleniyor…|En güncel sürümü kullanıyorsunuz|Yenilikler|Yeni EXE dosyasını kaydet|Güncellemeyi indir|İndiriliyor|Kuruluma hazır|Kapatmadan önce çalışmanızı kaydedin.|Kapat ve yükle
+İndirilen dosya doğrulandı|Bu kopyayı kapatıp yeni EXE dosyasını açın.|Güncelleme kullanılamıyor|Tekrar dene|Yinelenen dosya bulunamadı.|Sayfa aralığını kontrol edin.|Daha küçük boyutlar seçin.|Dosya sınırı aşıldı.|Zaman aralığını kontrol edin.|Sıfırla
+Çıktı|Önizleme|Favorilere ekle|Favorilerden kaldır|Tümünü kaydet|Varsayılan kalite|Başka bir araç seç|İptal|Değişikliklerden vazgeçilsin mi?|Kaydedilmemiş sonuçlarınız kaybolacak.

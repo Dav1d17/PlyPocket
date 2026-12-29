@@ -5,6 +5,21 @@ import {
   readdirSync,
 } from "node:fs";
 const str = (p) => read(p, "utf8");
+const dictionaries = {};
+for (const file of readdirSync("locales").filter((f) => f.endsWith(".txt"))) {
+  const rows = str("locales/" + file)
+    .trim()
+    .split(/\r?\n/)
+    .map((row) => row.split("|"));
+  if (
+    rows.length !== 17 ||
+    rows.some((row) => row.length !== 10 || row.some((s) => !s.trim()))
+  )
+    throw Error(file + " invalid");
+  dictionaries[file.slice(0, -4)] = rows.flat();
+}
+if (Object.keys(dictionaries).length !== 20) throw Error("Missing locales");
+write("locales/data.json", JSON.stringify(dictionaries));
 const licenses = [
   "lucide",
   "gifenc",
@@ -32,19 +47,12 @@ const js = (
 ).outputFiles[0].text;
 const data = (p, m = "font/woff2") =>
   "data:" + m + ";base64," + read(p).toString("base64");
-const css = str("style.css")
-  .replace(
-    "DMFONT",
-    data(
-      "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
-    ),
-  )
-  .replace(
-    "FRFONT",
-    data(
-      "node_modules/@fontsource/fraunces/files/fraunces-latin-600-italic.woff2",
-    ),
-  );
+const css = str("style.css").replace(
+  "DMFONT",
+  data(
+    "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  ),
+);
 write(
   "PlyPocket.html",
   str("template.html")

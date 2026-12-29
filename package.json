@@ -1,6 +1,6 @@
 {
   "name": "plypocket",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "productName": "PlyPocket",
   "main": "desktop/main.cjs",
   "description": "Private desktop toolbox for images, GIFs, PDFs, archives and audio",
@@ -48,7 +48,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "test": "npm run build && node test.js && node --test updates.test.cjs",
+    "test": "npm run build && node test.js && node interface.test.js && node --test updates.test.cjs",
     "start": "npm run build && electron .",
     "art": "node art.js",
     "dist:win": "npm run build && npm run art && electron-builder --win --x64 --publish never && node sums.js"

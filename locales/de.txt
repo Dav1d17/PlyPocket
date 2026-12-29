@@ -1,0 +1,17 @@
+Start|Favoriten|Werkzeuge|Bilder|Medien|Dateien|Einstellungen|Updates|Werkzeuge suchen|Lokale Verarbeitung
+Schnellstart|Wähle ein Werkzeug oder ziehe Dateien hierher.|Dateien hier ablegen|oder Dateien vom Gerät auswählen|Dateien auswählen|Passende Werkzeuge|Leeren|Keine Treffer|Markiere ein Werkzeug mit dem Stern als Favorit.|Suchergebnisse
+Alle|Konvertieren|Bearbeiten|Optimieren|Erstellen|Ordnen|Prüfen|Archive|Seiten|Audio
+Bild konvertieren|Bild komprimieren|Bildgröße ändern|GIF erstellen|Bild zuschneiden|Drehen und spiegeln|Bildfilter|Wasserzeichen|Bilder in PDF|PDFs verbinden
+PDF teilen|Seiten extrahieren|PDF drehen|ZIP erstellen|ZIP entpacken|Dateien umbenennen|Duplikate finden|Prüfsumme|JSON formatieren|Video in GIF
+Audio in WAV|Farbpalette|Metadaten entfernen|Bildformat ändern|Dateigröße reduzieren|Abmessungen anpassen|Eine Bildfolge animieren|Dokumente zusammenfügen|Sprache|Darstellung
+Hell|Dunkel|System|Lizenz und Mitwirkende|Deine Dateien bleiben auf diesem Gerät.|Nur für die Suche nach Updates und den Download wird GitHub kontaktiert.|Schließen|Dateien hinzufügen|Entfernen|Nach oben
+Nach unten|Speichern|Verarbeitung…|Bereit zum Speichern|Wähle mindestens zwei Dateien.|Wähle eine Datei.|Dateityp nicht unterstützt|Prüfe die Datei und die Einstellungen.|Kleiner|Größer
+Format|Qualität|Max. Breite|Original|Modus|Nur Breite|Nur Höhe|Prozent|Einpassen|Ausfüllen
+Strecken|Breite|Höhe|Skalierung|Anzeigedauer pro Bild|Wiedergabe|Schleife|Einmal|Hin und zurück|Rückwärts
+Farben|Seitenverhältnis|Eigene Pixelmaße|Links|Oben|Drehen|Spiegeln|Keine|Horizontal|Vertikal
+Helligkeit|Kontrast|Sättigung|Effekt|Graustufen|Sepia|Invertieren|Text|Position|Unten rechts
+Mitte|Oben links|Farbe|Weiß|Schwarz|Deckkraft|Seite|An Bild anpassen|Komprimierung|Standard
+Maximal|Unkomprimiert|Präfix|Start|Stil|Kompakt|Dauer|Ende|Automatisch|Nur erstes Bild
+Nach Updates suchen|Suche läuft…|Du bist auf dem neuesten Stand|Neuerungen|Neue EXE speichern|Update herunterladen|Download läuft|Bereit zur Installation|Speichere deine Arbeit vor dem Schließen.|Schließen und installieren
+Download geprüft|Schließe diese Kopie und öffne die neue EXE.|Update nicht verfügbar|Erneut versuchen|Keine Duplikate gefunden.|Prüfe den Seitenbereich.|Wähle kleinere Abmessungen.|Dateilimit überschritten.|Prüfe den Zeitraum.|Zurücksetzen
+Ausgabe|Vorschau|Zu Favoriten hinzufügen|Aus Favoriten entfernen|Alle speichern|Standardqualität|Anderes Werkzeug wählen|Abbrechen|Änderungen verwerfen?|Ungespeicherte Ergebnisse gehen verloren.

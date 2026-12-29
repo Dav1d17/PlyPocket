@@ -1,0 +1,17 @@
+Home|Favorites|Toolbox|Images|Media|Files|Settings|Updates|Search tools|Local processing
+Quick start|Choose a tool or drop files to get started.|Drop files here|or choose files from your device|Browse files|Suggested tools|Clear|No matching tools|Star a tool to save it here.|Search results
+All|Convert|Edit|Optimize|Create|Organize|Inspect|Archives|Pages|Audio
+Convert image|Compress image|Resize image|GIF maker|Crop image|Rotate & flip|Image filters|Watermark|Images to PDF|Merge PDFs
+Split PDF|Extract pages|Rotate PDF|Create ZIP|Extract ZIP|Rename files|Find duplicates|File checksum|Format JSON|Video to GIF
+Audio to WAV|Color palette|Strip metadata|Change the image format|Reduce file size|Change dimensions|Animate a sequence of images|Combine documents|Language|Appearance
+Light|Dark|System|License & credits|Your files stay on this device.|Only update checks and downloads contact GitHub.|Close|Add files|Remove|Move up
+Move down|Save|Processing…|Ready to save|Select at least two files.|Choose one file.|Unsupported file type|Check the file and settings.|Smaller|Larger
+Format|Quality|Max width|Original|Mode|Width only|Height only|Percentage|Contain|Cover
+Stretch|Width|Height|Scale|Frame delay|Playback|Loop|Once|Ping-pong|Reverse
+Colors|Ratio|Custom pixels|Left|Top|Rotate|Flip|None|Horizontal|Vertical
+Brightness|Contrast|Saturation|Effect|Grayscale|Sepia|Invert|Text|Position|Bottom right
+Center|Top left|Color|White|Black|Opacity|Page|Fit image|Compression|Standard
+Maximum|Store|Prefix|Start|Style|Compact|Duration|End|Auto|First frame only
+Check for updates|Checking…|You’re up to date|What’s new|Save new EXE|Download update|Downloading|Ready to install|Save your work before closing.|Close and install
+Download verified|Close this copy and open the new EXE.|Update unavailable|Try again|No duplicates found.|Check the page range.|Choose smaller dimensions.|File limit exceeded.|Check the time range.|Reset
+Output|Preview|Add to favorites|Remove from favorites|Save all|Default quality|Pick a different tool|Cancel|Discard changes?|Your unsaved results will be lost.

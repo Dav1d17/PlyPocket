@@ -35,16 +35,19 @@ for (const portable of [false, true]) {
     console.log(state);
     assert.equal(state.portable, portable);
     assert.equal(state.status, "current");
-    assert.equal(await page.locator(".card").count(), 23);
+    assert.equal(await page.locator(".card").count(), 5);
     await page.locator("#updates").click();
     await page.getByText("You’re up to date").waitFor({ timeout: 2000 });
     await page.locator("#dismiss").click();
     if (!portable) await page.screenshot({ path: "windows.png" });
     await page.locator(".card").first().click();
-    await page.locator("input[type=file]").setInputFiles("build/icon.png");
-    await page.locator("form button").click();
+    await page
+      .locator("#tool input[type=file]")
+      .setInputFiles("build/icon.png");
+    await page.locator("form .primary").click();
     await page.locator(".save").first().waitFor({ timeout: 4000 });
     await page.locator("#close").click();
+    await page.locator("#confirm .primary").click();
     await app.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows()[0].webContents.send("status", {
         version: "1.1.0",

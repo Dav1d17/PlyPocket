@@ -1,0 +1,17 @@
+Inicio|Favoritos|Herramientas|Imágenes|Multimedia|Archivos|Ajustes|Actualizaciones|Buscar herramientas|Procesamiento local
+Inicio rápido|Elige una herramienta o arrastra archivos para empezar.|Suelta archivos aquí|o elige archivos de tu dispositivo|Elegir archivos|Herramientas sugeridas|Borrar|No hay coincidencias|Marca una herramienta con una estrella para guardarla aquí.|Resultados
+Todo|Convertir|Editar|Optimizar|Crear|Organizar|Analizar|Archivos comprimidos|Páginas|Audio
+Convertir imagen|Comprimir imagen|Redimensionar imagen|Crear GIF|Recortar imagen|Girar y voltear|Filtros de imagen|Marca de agua|Imágenes a PDF|Unir PDF
+Dividir PDF|Extraer páginas|Girar PDF|Crear ZIP|Extraer ZIP|Renombrar archivos|Buscar duplicados|Suma de verificación|Formatear JSON|Vídeo a GIF
+Audio a WAV|Paleta de colores|Eliminar metadatos|Cambia el formato de la imagen|Reduce el tamaño del archivo|Ajusta las dimensiones|Anima una secuencia de imágenes|Combina documentos|Idioma|Apariencia
+Claro|Oscuro|Sistema|Licencia y créditos|Tus archivos se quedan en este dispositivo.|Solo se contacta con GitHub para buscar y descargar actualizaciones.|Cerrar|Añadir archivos|Quitar|Subir
+Bajar|Guardar|Procesando…|Listo para guardar|Elige al menos dos archivos.|Elige un archivo.|Tipo de archivo no compatible|Revisa el archivo y los ajustes.|Más pequeño|Más grande
+Formato|Calidad|Ancho máximo|Original|Modo|Solo ancho|Solo alto|Porcentaje|Ajustar|Rellenar
+Estirar|Ancho|Alto|Escala|Intervalo entre fotogramas|Reproducción|Bucle|Una vez|Ida y vuelta|Inversa
+Colores|Proporción|Píxeles personalizados|Izquierda|Arriba|Girar|Voltear|Ninguno|Horizontal|Vertical
+Brillo|Contraste|Saturación|Efecto|Escala de grises|Sepia|Invertir|Texto|Posición|Abajo a la derecha
+Centro|Arriba a la izquierda|Color|Blanco|Negro|Opacidad|Página|Ajustar a la imagen|Compresión|Estándar
+Máxima|Sin comprimir|Prefijo|Inicio|Estilo|Compacto|Duración|Fin|Automático|Solo el primer fotograma
+Buscar actualizaciones|Buscando…|Estás al día|Novedades|Guardar nuevo EXE|Descargar actualización|Descargando|Listo para instalar|Guarda tu trabajo antes de cerrar.|Cerrar e instalar
+Descarga verificada|Cierra esta copia y abre el nuevo EXE.|Actualización no disponible|Reintentar|No hay duplicados.|Revisa el intervalo de páginas.|Reduce las dimensiones.|Límite de archivos superado.|Revisa el intervalo de tiempo.|Restablecer
+Salida|Vista previa|Añadir a favoritos|Quitar de favoritos|Guardar todo|Calidad predeterminada|Elegir otra herramienta|Cancelar|¿Descartar cambios?|Se perderán los resultados sin guardar.

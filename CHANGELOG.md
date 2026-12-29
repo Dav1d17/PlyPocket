@@ -1,5 +1,12 @@
 # Release history
 
+## [1.2.0](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.2.0) · A simpler workspace
+
+- Start with five shortcuts or drop files to get compatible suggestions. Browse by file type and action without losing the selection.
+- Switch languages, themes and default image quality in Settings.
+- Preview edits, see format changes and save batches as a ZIP or individual files.
+- Fix skipped pages in the default PDF range, ignored extra files and JSON number precision loss.
+
 ## [1.1.0](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.1.0) · Windows desktop
 
 - Install PlyPocket from a Windows setup wizard or run the portable EXE.

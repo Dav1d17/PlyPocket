@@ -4,3 +4,4 @@ PlyPocket.html
 release/
 build/
 .smoke/
+locales/data.json

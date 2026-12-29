@@ -1,0 +1,17 @@
+Home|Tools wey you like|Toolbox|Pictures|Video and sound|Files|Settings|Updates|Find tool|Work for your device
+Start quick|Pick one tool or drop files make you start.|Drop files here|or pick files from your device|Find files|Tools wey fit help|Clear|No tool match|Tap star for any tool make e show here.|Wetin we find
+All|Change format|Edit|Make better|Create|Arrange|Check|Archives|Pages|Sound
+Change picture format|Compress picture|Change picture size|Make GIF|Crop picture|Turn or flip|Picture filters|Watermark|Pictures to PDF|Join PDFs
+Split PDF|Bring pages out|Turn PDF|Make ZIP|Open ZIP|Change file names|Find files wey be the same|Check file fingerprint|Arrange JSON|Video to GIF
+Sound to WAV|Colour list|Remove extra file info|Change the picture format|Make file size smaller|Change width and height|Make pictures move one after another|Join documents|Language|How e look
+Light|Dark|Follow device|Licence and credits|Your files go stay for this device.|Na only to check and download updates we dey connect to GitHub.|Close|Add files|Remove|Move up
+Move down|Save|E dey work…|Ready to save|Pick at least two files.|Pick only one file.|This file type no fit work here|Check the file and settings.|Smaller|Bigger
+Format|Quality|Widest size|Original|Mode|Width only|Height only|Percentage|Fit full picture|Cover space
+Stretch|Width|Height|Scale|Time between frames|How e go play|Repeat|Once|Front and back|Play backwards
+Colours|Ratio|Set pixels yourself|Left|Top|Turn|Flip|None|Side to side|Up and down
+Brightness|Contrast|Colour strength|Effect|Shades of grey|Sepia|Reverse colours|Text|Position|Bottom right
+Middle|Top left|Colour|White|Black|Opacity|Page|Match picture size|Compression|Normal
+Highest|Keep am as e be|Start of name|Start|Style|Compact|How long|End|Auto|First frame only
+Check for updates|We dey check…|You get the latest version|Wetin dey new|Save new EXE|Download update|E dey download|Ready to install|Save your work before you close am.|Close and install
+We don verify the download|Close this copy and open the new EXE.|Update no dey available|Try again|We no find files wey be the same.|Check the page numbers.|Pick smaller width and height.|You don pass file limit.|Check start and end time.|Reset
+Result|See am first|Add to tools wey you like|Remove from tools wey you like|Save all|Default quality|Pick another tool|Cancel|Leave the changes?|Any result wey you never save go lost.

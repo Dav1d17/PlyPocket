@@ -1,22 +1,70 @@
 {
   "name": "plypocket",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "productName": "PlyPocket",
+  "main": "desktop/main.cjs",
+  "description": "Private desktop toolbox for images, GIFs, PDFs, archives and audio",
+  "author": "Dav1d17",
+  "repository": "https://github.com/Dav1d17/PlyPocket",
+  "build": {
+    "appId": "com.dav1d17.plypocket",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/*.cjs",
+      "PlyPocket.html",
+      "LICENSE"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "PlyPocket-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "PlyPocket-Portable-${version}.${ext}"
+    }
+  },
   "private": true,
+  "overrides": {
+    "tar": "8.2.3",
+    "minimatch@^9.0.0": "11.0.31",
+    "minimatch@^10.0.0": "11.0.31",
+    "app-builder-lib": {
+      "semver": "7.8.6"
+    }
+  },
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "test": "npm run build && node test.js"
+    "test": "npm run build && node test.js && node --test updates.test.cjs",
+    "start": "npm run build && electron .",
+    "art": "node art.js",
+    "dist:win": "npm run build && npm run art && electron-builder --win --x64 --publish never && node sums.js"
   },
-  "dependencies": {
+  "devDependencies": {
     "@fontsource-variable/dm-sans": "^6.0.1",
     "@fontsource/fraunces": "^6.0.2",
+    "electron": "43.10.1",
+    "electron-builder": "26.18.0",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
     "gifenc": "^1.0.3",
     "lucide": "^1.96.0",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.66.1",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6"
   }
 }

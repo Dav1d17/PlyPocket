@@ -48,6 +48,10 @@ const css = str("style.css")
 write(
   "PlyPocket.html",
   str("template.html")
+    .replace(
+      "PlyPocket v1.0",
+      "PlyPocket v" + JSON.parse(str("package.json")).version,
+    )
     .replace("ICON", data("icon.svg", "image/svg+xml"))
     .replace("LOGO", str("icon.svg"))
     .replace("ART", str("hero.svg"))

@@ -1,3 +1,4 @@
+import "./desktop-ui.js";
 import {
   createElement,
   ArrowLeftRight,
@@ -323,7 +324,8 @@ $("#theme").onclick = () => {
   persist("theme", document.body.className);
   theme();
 };
-$("#privacy").innerHTML = icon(ShieldCheck, 20) + "100% local";
+$("#privacy").innerHTML =
+  icon(ShieldCheck, 20) + (window.desktop ? "Local processing" : "100% local");
 $("#close").innerHTML = icon(X, 23);
 $("#search").insertAdjacentHTML("afterbegin", icon(Search));
 const search = $("#search input"),
@@ -423,6 +425,9 @@ $("#privacy").onclick = () => {
   panel.innerHTML =
     icon(ShieldCheck, 36) +
     "<h2>On your device</h2><p>Files are processed in browser memory. No uploads, analytics, or remote libraries. Only favorites and theme preferences are saved by the app. Downloads stay wherever you save them.</p><p>Keep the HTML file to use the entire toolbox offline. The GitHub link opens an external site only when clicked.</p>";
+  if (window.desktop)
+    panel.querySelector("p:last-child").textContent =
+      "The desktop app contacts GitHub on launch to check for updates. Downloads start only when you request them. All tools work offline.";
   modal.showModal();
 };
 $("#legal").onclick = () => {

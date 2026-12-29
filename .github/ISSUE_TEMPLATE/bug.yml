@@ -1,0 +1,23 @@
+name: Report a bug
+description: Something failed or produced the wrong result
+body:
+  - type: input
+    id: version
+    attributes:
+      label: PlyPocket version and edition
+      placeholder: 1.1.0 installed, Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include tool settings and file type. Please omit private files, file paths and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did you expect, and what happened?
+    validations:
+      required: true

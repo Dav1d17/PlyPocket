@@ -1,3 +1,6 @@
 node_modules/
 PlyPocket.html
 *.log
+release/
+build/
+.smoke/

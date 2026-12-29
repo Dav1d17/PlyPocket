@@ -1,18 +1,37 @@
-# PlyPocket
+![PlyPocket — Your file playground. 23 local tools for Windows](cover.png)
 
-**23 local file tools in one offline HTML file.** Convert photos, make a GIF, split a PDF or pack a ZIP without sending your files anywhere.
+# PlyPocket for Windows
 
-[Download PlyPocket.html](https://github.com/Dav1d17/PlyPocket/releases/latest/download/PlyPocket.html) · [Release notes](https://github.com/Dav1d17/PlyPocket/releases/latest) · [Mobile preview](mobile.png)
+Crop a folder of photos, turn a video into a GIF or pull three pages from a PDF. **Your files stay on your computer.** Every tool works offline, with no account, ads or analytics.
 
-![PlyPocket tool library](preview.png)
+[![Version](https://img.shields.io/github/v/release/Dav1d17/PlyPocket?color=087956&label=Windows)](https://github.com/Dav1d17/PlyPocket/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Dav1d17/PlyPocket/total?color=087956)](https://github.com/Dav1d17/PlyPocket/releases)
+[![License](https://img.shields.io/badge/license-personal_use-6454ad)](LICENSE)
 
-## Start in seconds
+## Download
 
-1. Download **PlyPocket.html** and open it in a recent desktop version of Chrome or Edge.
-2. Pick a tool or press `/` to search. Drop files into the tool or use the file picker.
-3. Adjust the settings and run the tool. Save the result using its download button. Most batch operations include a ZIP alongside the individual outputs.
+| Windows 10 or 11 · x64 | Which one should I choose? |
+| --- | --- |
+| **[Download installer](https://github.com/Dav1d17/PlyPocket/releases/download/v1.1.0/PlyPocket-Setup-1.1.0.exe)** | Recommended. Run setup, then launch PlyPocket from Start or your desktop. |
+| **[Download portable EXE](https://github.com/Dav1d17/PlyPocket/releases/download/v1.1.0/PlyPocket-Portable-1.1.0.exe)** | Run directly without installing. Preferences can still be saved on this PC. |
 
-Keep the HTML file to use it offline. No install, account, server, API key, or internet connection is required after download.
+Windows may show an unknown publisher warning because the builds are unsigned. Check the [SHA-256 hashes](https://github.com/Dav1d17/PlyPocket/releases/download/v1.1.0/SHA256SUMS.txt) against `Get-FileHash` in PowerShell.
+
+[What's new](CHANGELOG.md) · [All releases](https://github.com/Dav1d17/PlyPocket/releases) · [Report a bug](https://github.com/Dav1d17/PlyPocket/issues/new/choose) · [Privacy and security](SECURITY.md)
+
+![PlyPocket on Windows with tool search, category filters and favorites](windows.png)
+
+## Get started
+
+1. Press `/` to search, or pick a category. Star frequently used tools to pin them to Favorites.
+2. Drop your files into a tool and adjust the settings. Use the arrows to reorder images or PDF documents.
+3. Run the tool and save the result. Most batch tools offer a ZIP alongside individual files.
+
+## Updates
+
+PlyPocket checks GitHub for a newer stable release on each launch and shows the highlights as a list. Choose **Download update**, save any work, then choose **Close and install**. The Windows wizard finishes the upgrade. You can dismiss the prompt and return to **Updates** later.
+
+Portable users can save the new EXE from the app, close the current copy and open the new one. Users of the [original browser version](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.0.0) need to download a Windows edition once.
 
 ## Toolbox
 
@@ -27,7 +46,7 @@ Keep the HTML file to use it offline. No install, account, server, API key, or i
 
 ## Privacy and design
 
-All scripts, icons, fonts, and codecs used by the app are bundled or provided by the browser. The content security policy blocks network connections. The GitHub button opens an external page on request. Only theme and starred tool preferences go into local storage. Closing a tool releases its preview URLs. Downloads and browser history remain under your control.
+The desktop app bundles its interface, fonts and file processing code. The file tools cannot make network requests. A separate desktop process checks GitHub for releases and downloads an update only when requested. The GitHub button opens the repository in your default browser. Theme and favorite preferences use local storage.
 
 The design draws on [Squoosh](https://github.com/GoogleChromeLabs/squoosh) for local processing, [iLoveIMG](https://www.iloveimg.com/help/documentation) for batch operations, [Ezgif](https://ezgif.com/maker) for animation controls and [PDF24](https://tools.pdf24.org/en/) for page operations.
 
@@ -41,7 +60,16 @@ The design draws on [Squoosh](https://github.com/GoogleChromeLabs/squoosh) for l
 
 ## Reproduce the build
 
-With Node.js 26, npm and Chrome installed, run `npm ci` and `npm test`. This builds the standalone file, captures desktop and mobile previews, exercises downloads for all 23 tools in offline Chrome and checks for HTTP requests. Run `npm run build` for just the HTML.
+On Windows x64 with Node.js 26, npm and Chrome installed, run the following commands.
+
+```powershell
+npm ci
+npm test
+npm run dist:win
+node smoke.js
+```
+
+The tests exercise 23 file exports in offline Chrome, check release selection and download verification, and launch the packaged Electron app with both edition flags. The EXEs and checksum file appear in `release/`. See [release instructions](RELEASING.md) for the update protocol.
 
 ## License
 

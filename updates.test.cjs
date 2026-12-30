@@ -62,3 +62,29 @@ test("download verifies content before use", async (t) => {
     download({ ...asset, size: 1 }, path.join(dir, "large"), () => {}),
   );
 });
+test("macOS requires the matching universal installer, never a Windows executable", () => {
+  const name = "PlyPocket-macOS-1.10.0-universal.pkg";
+  const pkg = {
+    ...release.assets[0],
+    name,
+    browser_download_url:
+      "https://github.com/Dav1d17/PlyPocket/releases/download/v1.10.0/" + name,
+  };
+  const both = { ...release, assets: [...release.assets, pkg] };
+  assert.equal(selectRelease(both, "1.9.0", false, true).name, name);
+  assert.equal(selectRelease(both, "1.10.0", false, true), null);
+  assert.throws(() => selectRelease(release, "1.9.0", false, true));
+  for (const patch of [
+    { digest: null },
+    { browser_download_url: release.assets[0].browser_download_url },
+  ]) {
+    assert.throws(() =>
+      selectRelease(
+        { ...release, assets: [{ ...pkg, ...patch }] },
+        "1.9.0",
+        false,
+        true,
+      ),
+    );
+  }
+});

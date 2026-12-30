@@ -3,7 +3,7 @@
   "version": "1.3.0",
   "productName": "PlyPocket",
   "main": "desktop/main.cjs",
-  "description": "Offline file converter for Windows. Edit images, video, audio, PDFs and archives.",
+  "description": "Offline file converter for Windows and macOS. Edit images, video, audio, PDFs and archives.",
   "author": "Dav1d17",
   "repository": "https://github.com/Dav1d17/PlyPocket",
   "build": {
@@ -33,6 +33,15 @@
     },
     "portable": {
       "artifactName": "PlyPocket-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "build/mac.png",
+      "category": "public.app-category.utilities",
+      "target": [
+        "zip"
+      ],
+      "artifactName": "PlyPocket-macOS-${version}-${arch}.${ext}",
+      "identity": "-"
     }
   },
   "private": true,
@@ -51,7 +60,8 @@
     "test": "npm run build && node test.js && node interface.test.js && node --test updates.test.cjs",
     "start": "npm run build && electron .",
     "art": "node art.js",
-    "dist:win": "npm run build && npm run art && electron-builder --win --x64 --publish never && node sums.js"
+    "dist:win": "npm run build && npm run art && electron-builder --win --x64 --publish never && node sums.js",
+    "dist:mac": "npm run build && node mac-icon.js && electron-builder --mac dir --universal --publish never && bash mac-installer.sh"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^6.0.1",

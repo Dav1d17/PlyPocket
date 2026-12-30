@@ -7,12 +7,24 @@
 </p>
 
 <p align="center">
-  Windows 10 and 11 (x64) · Free for personal use · <a href="https://github.com/Dav1d17/PlyPocket/releases/tag/v1.3.0">What's new in 1.3.0</a> · <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt">Checksums</a>
+  Windows 10 and 11 (x64) · [macOS 12+](#macos) · Free for personal use · <a href="https://github.com/Dav1d17/PlyPocket/releases/tag/v1.3.0">What's new in 1.3.0</a> · <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt">Checksums</a>
 </p>
 
 Drop a file into PlyPocket and it shows you what you can do with it. A photo can become a smaller JPEG, a PDF page or a Windows icon. A video can become a GIF, an MP3 or a single frame you want to keep.
 
 **Your files stay on your PC.** All 33 tools work offline. There's no account to set up.
+
+## macOS
+
+**[Download the universal Mac installer](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-macOS-1.3.0-universal.pkg)** · [SHA-256 checksum](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-macOS-1.3.0-universal.pkg.sha256)
+
+PlyPocket checks GitHub for updates at launch. You can also select **Check for updates** in Settings. Choose **Update now** to download and verify the new package, save your work, then choose **Close and install**. Follow the prompts in Apple’s Installer and reopen PlyPocket from Applications.
+
+The universal installer targets macOS 12 or later on Apple silicon and Intel. Quit PlyPocket, open the `.pkg` and follow the prompts to install in `/Applications`. A separate copy in your home Applications folder stays in place.
+
+To build on macOS with Node.js 24, npm and Apple command line tools, run `npm ci` and `npm run dist:mac`. The installer and SHA-256 checksum are in `release/`. The app uses an ad hoc signature. The installer is unsigned and the package has no Apple notarization. Gatekeeper may block downloaded copies.
+
+Run `node test.js --desktop` after packaging to exercise the local app. Press **⌘K** to search, **⌘W** to close the window and **⌘Q** to quit. Click the Dock icon to open a new window.
 
 ## Start with a file
 
@@ -63,7 +75,7 @@ Create or unpack ZIP and GZIP files, rename a batch, find duplicates and calcula
 
 </details>
 
-## Installing and updating
+## Installing and updating on Windows
 
 Choose the **installer** to add PlyPocket to your Start menu. Choose the **portable EXE** to run it directly. Both editions are unsigned, so Windows may show an unknown publisher warning. You can compare the download with the [published checksums](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt) using `Get-FileHash` in PowerShell.
 
@@ -74,7 +86,7 @@ The tools themselves cannot connect to the internet. The updater runs separately
 <details>
 <summary><strong>Languages and appearance</strong></summary>
 
-Open **Settings** to change the language, choose a light or dark theme, follow your Windows theme or set the default image quality.
+Open **Settings** to change the language, choose a light or dark theme, follow your system theme or set the default image quality.
 
 English · Español · Français · Português · Deutsch · Türkçe · Русский · Bahasa Indonesia · Tiếng Việt · Hausa · Naijá · 简体中文 · 日本語 · हिन्दी · বাংলা · मराठी · తెలుగు · עברית · العربية · العربية المصرية · اردو
 

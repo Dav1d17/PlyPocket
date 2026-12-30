@@ -1,6 +1,7 @@
 const {
   app,
   BrowserWindow,
+  Menu,
   ipcMain,
   dialog,
   shell,
@@ -11,9 +12,12 @@ const fs = require("node:fs/promises");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const updater = require("./updates.cjs");
-const portable = Boolean(
-  process.env.PORTABLE_EXECUTABLE_FILE || process.env.PORTABLE_EXECUTABLE_DIR,
-);
+const mac = process.platform === "darwin";
+const portable =
+  !mac &&
+  Boolean(
+    process.env.PORTABLE_EXECUTABLE_FILE || process.env.PORTABLE_EXECUTABLE_DIR,
+  );
 const version = app.getVersion();
 let win,
   asset,
@@ -40,7 +44,7 @@ async function action(command) {
       asset = null;
       ready = null;
       send("checking");
-      asset = await updater.check(version, portable);
+      asset = await updater.check(version, portable, mac);
       send(asset ? "available" : "current");
     } else if (command === "download" && asset && !ready) {
       let destination;
@@ -79,6 +83,12 @@ async function action(command) {
         hash.update(chunk);
       if ("sha256:" + hash.digest("hex") !== asset.digest)
         throw Error("Installer changed");
+      if (mac) {
+        const error = await shell.openPath(ready);
+        if (error) throw Error(error);
+        app.quit();
+        return;
+      }
       const child = spawn(ready, ["--updated"], {
         detached: true,
         stdio: "ignore",
@@ -94,7 +104,7 @@ async function action(command) {
     busy = false;
   }
 }
-app.setAppUserModelId("com.dav1d17.plypocket");
+if (!mac) app.setAppUserModelId("com.dav1d17.plypocket");
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on("second-instance", () => {
@@ -103,7 +113,9 @@ else {
       win.focus();
     }
   });
-  app.on("window-all-closed", () => app.quit());
+  app.on("window-all-closed", () => {
+    if (!mac) app.quit();
+  });
   app.whenReady().then(async () => {
     session.defaultSession.setPermissionRequestHandler((_, __, cb) =>
       cb(false),
@@ -112,6 +124,27 @@ else {
       { urls: ["http://*/*", "https://*/*"] },
       (_, cb) => cb({ cancel: true }),
     );
+    if (mac) {
+      Menu.setApplicationMenu(
+        Menu.buildFromTemplate([
+          { role: "appMenu" },
+          { role: "fileMenu" },
+          { role: "editMenu" },
+          { role: "windowMenu" },
+        ]),
+      );
+      app.on("activate", () => {
+        if (!win) createWindow();
+        else win.show();
+      });
+    }
+    ipcMain.handle("updates", (e, cmd) => {
+      if (e.senderFrame === win?.webContents.mainFrame) return action(cmd);
+    });
+    await createWindow();
+    action("check");
+  });
+  async function createWindow() {
     win = new BrowserWindow({
       width: 1320,
       height: 910,
@@ -126,17 +159,16 @@ else {
         nodeIntegration: false,
       },
     });
-    win.removeMenu();
+    if (!mac) win.removeMenu();
+    win.on("closed", () => {
+      win = null;
+    });
     win.webContents.on("will-navigate", (e) => e.preventDefault());
     win.webContents.setWindowOpenHandler(({ url }) => {
       if (url === "https://github.com/Dav1d17/PlyPocket")
         shell.openExternal(url);
       return { action: "deny" };
     });
-    ipcMain.handle("updates", (e, cmd) => {
-      if (e.senderFrame === win.webContents.mainFrame) return action(cmd);
-    });
     await win.loadFile(path.join(__dirname, "../PlyPocket.html"));
-    action("check");
-  });
+  }
 }

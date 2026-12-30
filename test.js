@@ -22,8 +22,13 @@ const packaged = local || process.argv.includes("--desktop");
 const browser = packaged
   ? await _electron.launch({
       executablePath: local
-        ? path.resolve("node_modules/electron/dist/electron.exe")
-        : path.resolve("release/win-unpacked/PlyPocket.exe"),
+        ? (await import("electron")).default
+        : process.platform === "darwin"
+          ? process.env.PLYPOCKET_TEST_BINARY ||
+            path.resolve(
+              "release/mac-universal/PlyPocket.app/Contents/MacOS/PlyPocket",
+            )
+          : path.resolve("release/win-unpacked/PlyPocket.exe"),
       args: [
         ...(local ? ["."] : []),
         "--user-data-dir=" + path.resolve(".smoke", "desktop-tests"),
@@ -62,6 +67,24 @@ try {
     );
     await page.setViewportSize({ width: 1280, height: 900 });
   } else await page.waitForSelector(".card");
+  if (packaged && process.platform === "darwin") {
+    const status = await page.evaluate(() => window.desktop.action("status"));
+    assert.equal(status.portable, false);
+    assert.notEqual(status.status, "idle");
+    assert(await page.locator("#updates").isVisible());
+    if (process.env.PLYPOCKET_TEST_ARCH)
+      assert.equal(
+        await browser.evaluate(() => process.arch),
+        process.env.PLYPOCKET_TEST_ARCH,
+      );
+    await page.keyboard.press("Meta+k");
+    assert(
+      await page
+        .locator("#search input")
+        .evaluate((el) => el === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+  }
   const png = async (color) => ({
     name: "a.png",
     mimeType: "image/png",
@@ -404,6 +427,21 @@ try {
       await page.locator("#confirm .primary").click();
   }
   assert.deepEqual(errors, []);
+  if (packaged && process.platform === "darwin") {
+    const reopened = await browser.evaluate(async ({ app, BrowserWindow }) => {
+      const original = BrowserWindow.getAllWindows()[0];
+      await new Promise((resolve) => {
+        original.once("closed", resolve);
+        original.close();
+      });
+      app.emit("activate");
+      const replacement = BrowserWindow.getAllWindows()[0];
+      return replacement.webContents.executeJavaScript(
+        'Boolean(document.querySelector(".card"))',
+      );
+    });
+    assert.equal(reopened, true);
+  }
 } finally {
   await browser.close();
 }

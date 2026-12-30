@@ -1,3 +1,19 @@
+# Building PlyPocket for macOS
+
+On macOS with Node.js 24, npm and Apple command line tools, run these commands.
+
+```sh
+npm ci
+npm run dist:mac
+node --test updates.test.cjs
+node test.js --desktop
+node mac-updates.test.js
+```
+
+The last test uses the live GitHub release for the launch check and simulates a newer release for the download and Installer handoff. Run it when the local version is at least as new as the latest release.
+
+Attach `PlyPocket-macOS-<version>-universal.pkg` and its `.sha256` file from `release/` to the same GitHub release as the Windows assets. Both updaters check the latest stable release. Verify the package digest against the GitHub asset metadata. Disclose the unsigned installer and lack of notarization in the release notes.
+
 # Building PlyPocket for Windows
 
 Use Windows x64 with Node.js 26, npm and Chrome. From the project directory, run the following commands in PowerShell.

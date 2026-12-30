@@ -7,7 +7,7 @@ const headers = {
   "User-Agent": "PlyPocket Desktop",
   Accept: "application/vnd.github+json",
 };
-function selectRelease(data, current, portable) {
+function selectRelease(data, current, portable, mac = false) {
   if (
     data.draft ||
     data.prerelease ||
@@ -21,8 +21,9 @@ function selectRelease(data, current, portable) {
     .map((n, i) => Number(n) - previous[i])
     .find((n) => n !== 0);
   if (!(difference > 0)) return null;
-  const name =
-    "PlyPocket-" + (portable ? "Portable" : "Setup") + "-" + version + ".exe";
+  const name = mac
+    ? `PlyPocket-macOS-${version}-universal.pkg`
+    : "PlyPocket-" + (portable ? "Portable" : "Setup") + "-" + version + ".exe";
   const asset = data.assets.find((a) => a.name === name);
   const url =
     "https://github.com/" +
@@ -45,14 +46,14 @@ function selectRelease(data, current, portable) {
     .slice(0, 15);
   return { version, name, url, notes, size: asset.size, digest: asset.digest };
 }
-async function check(current, portable) {
+async function check(current, portable, mac = false) {
   const r = await fetch(endpoint, {
     headers,
     signal: AbortSignal.timeout(12000),
     redirect: "error",
   });
   if (!r.ok) throw Error("GitHub unavailable");
-  return selectRelease(await r.json(), current, portable);
+  return selectRelease(await r.json(), current, portable, mac);
 }
 async function download(asset, file, progress) {
   const r = await fetch(asset.url, { signal: AbortSignal.timeout(600000) });

@@ -138,6 +138,8 @@ const search = $("#search input"),
   grid = $("#grid"),
   prefs = $("#preferences"),
   api = window.desktop;
+const mac = navigator.platform.startsWith("Mac");
+if (mac) $("#search kbd").textContent = "⌘ K";
 const title = (i) => t(tools[i][0]);
 import { artwork } from "./artwork.js";
 const tile = (i) =>
@@ -370,7 +372,7 @@ document.onkeydown = (e) => {
   if (e.key === "Escape") menu(false);
   if (
     (e.key === "/" && document.activeElement !== search) ||
-    (e.ctrlKey && e.key.toLowerCase() === "k")
+    ((mac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === "k")
   ) {
     e.preventDefault();
     search.focus();

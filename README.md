@@ -1,22 +1,28 @@
-![PlyPocket. 33 offline file tools for Windows.](cover.png)
+![PlyPocket. 33 offline file tools for Windows and macOS.](cover.png)
 
 <p align="center">
-  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-Setup-1.3.0.exe"><img src="installer.png" width="46%" alt="Download the Windows installer for PlyPocket 1.3.0"></a>
+  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-Setup-1.4.0.exe"><img src="installer.png" width="31%" alt="Download the Windows installer for PlyPocket 1.4.0"></a>
   &nbsp;
-  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-Portable-1.3.0.exe"><img src="portable.png" width="46%" alt="Download the portable EXE for PlyPocket 1.3.0"></a>
+  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-Portable-1.4.0.exe"><img src="portable.png" width="31%" alt="Download the portable EXE for PlyPocket 1.4.0"></a>
+  &nbsp;
+  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg"><img src="macos.png" width="31%" alt="Download the universal macOS installer for PlyPocket 1.4.0"></a>
 </p>
 
 <p align="center">
-  Windows 10 and 11 (x64) · [macOS 12+](#macos) · Free for personal use · <a href="https://github.com/Dav1d17/PlyPocket/releases/tag/v1.3.0">What's new in 1.3.0</a> · <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt">Checksums</a>
+  Windows 10 and 11 (x64) · <a href="#macos">macOS 12+</a> · Free for personal use · <a href="https://github.com/Dav1d17/PlyPocket/releases/tag/v1.4.0">What's new in 1.4.0</a> · <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/SHA256SUMS.txt">Checksums</a>
 </p>
 
 Drop a file into PlyPocket and it shows you what you can do with it. A photo can become a smaller JPEG, a PDF page or a Windows icon. A video can become a GIF, an MP3 or a single frame you want to keep.
 
-**Your files stay on your PC.** All 33 tools work offline. There's no account to set up.
+**Your files stay on your device.** All 33 tools work offline. There's no account to set up.
+
+![PlyPocket Home with Quick start and shortcuts for PDF, media and file tools](preview.png)
+
+Star a tool to bring it to the front of **Quick start**. Search for **PNG to JPG** or **video to WAV** to open a tool with the output format selected. Press **Ctrl K** on Windows or **⌘ K** on Mac to search.
 
 ## macOS
 
-**[Download the universal Mac installer](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-macOS-1.3.0-universal.pkg)** · [SHA-256 checksum](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/PlyPocket-macOS-1.3.0-universal.pkg.sha256)
+**[Download the universal Mac installer](https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg)** · [SHA-256 checksum](https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg.sha256)
 
 PlyPocket checks GitHub for updates at launch. You can also select **Check for updates** in Settings. Choose **Update now** to download and verify the new package, save your work, then choose **Close and install**. Follow the prompts in Apple’s Installer and reopen PlyPocket from Applications.
 
@@ -32,7 +38,7 @@ Say someone sends you a MOV file and you only need the sound. Drop it on **Home*
 
 ![PlyPocket in dark mode showing the nine tools available for a MOV file](formats.png)
 
-Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search by name or format. Click the star on a tool to keep it in **Favorites**.
+On a small screen, Quick start includes Merge PDFs, Video to audio and Create ZIP alongside image tools.
 
 ## What can I do with my files?
 
@@ -50,16 +56,18 @@ Make a loop from a video clip or a series of images. Drag the files in, put them
 
 **PDFs**
 
-Turn photos into one PDF, combine documents, rotate pages or split a file. In **Extract pages**, enter `5, 1, 3-4` to put page 5 first. Export pages as images or save selectable text as a TXT file.
+Use the eye button beside a PDF to preview its pages before merging or extracting them. Turn photos into one PDF, combine documents, rotate pages or split a file. In **Extract pages**, enter `5, 1, 3-4` to put page 5 first. Export pages as images or save selectable text as a TXT file.
 
 **Files and tables**
 
 Create or unpack ZIP and GZIP files, rename a batch, find duplicates and calculate SHA-256 checksums. Convert tables between CSV, TSV and JSON, or make a dense JSON file easier to read.
 
 <details>
-<summary><strong>See the home screen</strong></summary>
+<summary><strong>See Windows and small-screen layouts</strong></summary>
 
-![Five shortcuts on the Windows home screen, with the file picker and sidebar](windows.png)
+![Windows app with shortcuts and the file picker](windows.png)
+
+<img src="mobile.png" width="390" alt="Quick start on a narrow screen">
 
 </details>
 
@@ -77,7 +85,7 @@ Create or unpack ZIP and GZIP files, rename a batch, find duplicates and calcula
 
 ## Installing and updating on Windows
 
-Choose the **installer** to add PlyPocket to your Start menu. Choose the **portable EXE** to run it directly. Both editions are unsigned, so Windows may show an unknown publisher warning. You can compare the download with the [published checksums](https://github.com/Dav1d17/PlyPocket/releases/download/v1.3.0/SHA256SUMS.txt) using `Get-FileHash` in PowerShell.
+Choose the **installer** to add PlyPocket to your Start menu. Choose the **portable EXE** to run it directly. Both editions are unsigned, so Windows may show an unknown publisher warning. You can compare the download with the [published checksums](https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/SHA256SUMS.txt) using `Get-FileHash` in PowerShell.
 
 PlyPocket checks GitHub for updates when it opens. **Update now** downloads the release. **Update later** asks again next time. **Skip this version** waits for a newer release. For the portable edition, save the new EXE, close the old copy and open the new one.
 

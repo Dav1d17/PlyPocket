@@ -1,6 +1,7 @@
 import { PDFDocument } from "pdf-lib";
 import {
   createElement,
+  Eye,
   ArrowUp,
   ArrowDown,
   X,
@@ -11,6 +12,7 @@ import {
   Check,
 } from "lucide";
 import { t, read } from "./i18n.js";
+import { withPDF } from "./conversions.js";
 import { processFiles, size } from "./engine.js";
 import { tools, imgs } from "./catalog.js";
 const $ = (s) => document.querySelector(s);
@@ -188,7 +190,10 @@ function format(i, list, vals) {
     "PNG",
   ][i];
 }
-export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
+export function open(
+  i,
+  { target, queue, accepts, overLimit, button, icon, tile },
+) {
   const modal = $("#tool"),
     panel = $("#panel"),
     [name, , , , , accept = "", specs = [], single] = tools[i],
@@ -205,8 +210,8 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     return u;
   };
   const release = (arr) => arr.splice(0).forEach((u) => URL.revokeObjectURL(u));
-  function discard() {
-    if (!unsaved) return modal.close();
+  function confirmDiscard(proceed, label = t(66)) {
+    if (!unsaved) return proceed();
     const d = $("#confirm");
     d.innerHTML =
       '<h2 id="question">' +
@@ -217,16 +222,18 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     button(d.lastChild, t(167), t(167), () => d.close());
     button(
       d.lastChild,
-      t(66),
-      t(66),
+      label,
+      label,
       () => {
         d.close();
-        modal.close();
+        unsaved = false;
+        proceed();
       },
       "primary",
     );
     d.showModal();
   }
+  const discard = () => confirmDiscard(() => modal.close());
   modal.scrollTop = 0;
   modal.oncancel = (e) => {
     e.preventDefault();
@@ -282,6 +289,13 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     live = $("#live");
   const labels = specs.map(field);
   form.append(...labels);
+  const requested = [...form.querySelectorAll('input[name="format"]')].find(
+    (radio) => radio.value.toUpperCase() === target,
+  );
+  if (requested) {
+    for (const radio of form.elements.format)
+      radio.defaultChecked = radio === requested;
+  }
   const values = () =>
     labels.map((l) =>
       l.matches("fieldset") ? form.elements.format.value : l.lastChild.value,
@@ -293,8 +307,14 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
   form.append(meta);
   if (labels.length)
     button(meta, t(159), icon(RotateCcw, 15) + t(159), () => {
+      const before = values();
       form.reset();
-      change();
+      if (values().every((value, j) => value === before[j])) return;
+      restore(before);
+      confirmDiscard(() => {
+        form.reset();
+        change();
+      }, t(159));
     });
   const submit = document.createElement("button");
   submit.className = "primary";
@@ -308,10 +328,14 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     if (single && incoming.length > 1) alert.textContent = t(75);
     else if (overLimit(next)) alert.textContent = t(157) + " · 500 / 200 MB";
     else if (invalid) alert.textContent = t(76) + " · " + invalid.name;
-    else {
-      files = next;
-      refresh();
-    }
+    else
+      confirmDiscard(
+        () => {
+          files = next;
+          refresh();
+        },
+        single ? t(14) : t(67),
+      );
   }
   picker.onchange = () => {
     add(picker.files);
@@ -329,6 +353,73 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
     modal.ondragleave();
     add(e.dataTransfer.files);
   };
+  async function previewPDF(file) {
+    const viewer = document.createElement("dialog");
+    viewer.className = "pdfPreview";
+    viewer.setAttribute("aria-label", t(161) + " · " + file.name);
+    const name = document.createElement("bdi");
+    name.textContent = file.name;
+    const page = document.createElement("div");
+    page.textContent = t(72);
+    const controls = document.createElement("div");
+    controls.className = "between";
+    viewer.append(name, page, controls);
+    button(viewer, t(66), icon(X), () => viewer.close(), "dismiss");
+    document.body.append(viewer);
+    const closed = new Promise((resolve) => {
+      viewer.onclose = () => {
+        viewer.remove();
+        resolve();
+      };
+    });
+    viewer.showModal();
+    try {
+      await withPDF(file, async (doc) => {
+        let current = 1;
+        const prev = button(controls, t(126), "−", () => draw(current - 1));
+        const counter = document.createElement("span");
+        counter.setAttribute("aria-live", "polite");
+        controls.append(counter);
+        const next = button(controls, t(126), "+", () => draw(current + 1));
+        async function draw(n) {
+          if (!viewer.open) return;
+          prev.disabled = next.disabled = true;
+          current = n;
+          counter.textContent = t(126) + " " + n + " / " + doc.numPages;
+          for (const [btn, offset] of [
+            [prev, -1],
+            [next, 1],
+          ])
+            btn.setAttribute("aria-label", t(126) + " " + (n + offset));
+          page.textContent = t(72);
+          try {
+            const pdfPage = await doc.getPage(n);
+            const { width, height } = pdfPage.getViewport({ scale: 1 });
+            const viewport = pdfPage.getViewport({
+              scale: Math.min(1000 / width, 1400 / height),
+            });
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.ceil(viewport.width);
+            canvas.height = Math.ceil(viewport.height);
+            await pdfPage.render({
+              canvasContext: canvas.getContext("2d"),
+              viewport,
+            }).promise;
+            pdfPage.cleanup();
+            page.replaceChildren(canvas);
+          } catch {
+            page.textContent = t(77);
+          }
+          prev.disabled = n === 1;
+          next.disabled = n === doc.numPages;
+        }
+        await draw(1);
+        await closed;
+      });
+    } catch {
+      page.textContent = t(77);
+    }
+  }
   function refresh() {
     if ([23, 25, 30].includes(i)) {
       // Don't offer a container or table conversion back to the same type.
@@ -338,7 +429,10 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
         radio.disabled = radio.value.toLowerCase() === ext;
         radio.parentElement.hidden = radio.disabled;
       }
-      const first = radios.find((r) => !r.disabled);
+      const first =
+        requested && !requested.disabled
+          ? requested
+          : radios.find((r) => !r.disabled);
       const selected = radios.find((r) => r.checked && !r.disabled);
       for (const radio of radios) radio.defaultChecked = radio === first;
       (selected || first).checked = true;
@@ -358,10 +452,12 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
           " · " +
           size(files.reduce((s, f) => s + f.size, 0)),
       );
-      button(bar, t(16), t(16), () => {
-        files = [];
-        refresh();
-      });
+      button(bar, t(16), t(16), () =>
+        confirmDiscard(() => {
+          files = [];
+          refresh();
+        }, t(16)),
+      );
     }
     files.forEach((f, j) => {
       const row = document.createElement("div");
@@ -391,20 +487,28 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
       span.dir = "auto";
       span.textContent = f.name;
       row.append(span, small);
+      if (accept === "application/pdf")
+        button(row, t(161) + " · " + f.name, icon(Eye, 17), () =>
+          previewPDF(f),
+        );
       for (const [key, ic, d] of [
         [69, ArrowUp, -1],
         [70, ArrowDown, 1],
         [68, X, 0],
       ]) {
         if (!files[j + d]) continue;
-        button(row, t(key) + " · " + f.name, icon(ic, 17), () => {
-          if (d) [files[j], files[j + d]] = [files[j + d], files[j]];
-          else files.splice(j, 1);
-          refresh();
-          (
-            list.children[Math.min(files.length - 1, j + d)]?.lastChild || drop
-          ).focus();
-        });
+        button(row, t(key) + " · " + f.name, icon(ic, 17), () =>
+          confirmDiscard(() => {
+            if (d) [files[j], files[j + d]] = [files[j + d], files[j]];
+            else files.splice(j, 1);
+            refresh();
+            const moved = list.children[Math.min(files.length - 1, j + d)];
+            const target =
+              moved?.querySelector('[data-move="' + d + '"]') ||
+              moved?.querySelector('[data-move="' + -d + '"]');
+            (target || drop).focus();
+          }, t(key)),
+        ).dataset.move = d;
       }
       list.append(row);
     });
@@ -476,10 +580,27 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
       }, 300);
     }
   }
-  form.oninput = change;
+  function restore(settings) {
+    labels.forEach((label, j) => {
+      if (label.matches("fieldset")) form.elements.format.value = settings[j];
+      else label.lastChild.value = settings[j];
+    });
+  }
+  let outputSettings;
+  form.oninput = () => {
+    if (!unsaved) return change();
+    const next = values();
+    restore(outputSettings);
+    confirmDiscard(() => {
+      restore(next);
+      change();
+    }, t(22));
+  };
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (submit.disabled) return;
+    if (unsaved)
+      return confirmDiscard(() => form.requestSubmit(), submit.textContent);
     const id = ++generation;
     clearTimeout(timer);
     release(outputs);
@@ -551,6 +672,7 @@ export function open(i, { queue, accepts, overLimit, button, icon, tile }) {
         result.append(pre);
       }
       const pending = new Set(output);
+      outputSettings = values();
       unsaved = true;
       for (const f of output) {
         const a = document.createElement("a");

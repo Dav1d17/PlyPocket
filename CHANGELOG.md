@@ -1,5 +1,13 @@
 # Release history
 
+## [1.4.0](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.4.0) · Home, search and PDF previews
+
+- Open common PDF, media and file tools directly from Home. Star a tool to move it to the front of Quick start.
+- Search for a conversion like “PNG to JPG” or “video to WAV” and open the tool with the output format already selected.
+- Preview PDF pages before merging or extracting them. Keyboard focus stays on the move controls when you reorder documents.
+- Keep unsaved results when resetting unchanged settings. PlyPocket asks before discarding work.
+- See a wider range of shortcuts on small screens and switch to compatible tools when a file doesn't fit the current category.
+
 ## [1.3.0](https://github.com/Dav1d17/PlyPocket/releases/tag/v1.3.0) · File conversion
 
 * Added ten tools, including video conversion, audio extraction, PDF export, GIF frame extraction, table conversion and GZIP support.

@@ -1,5 +1,5 @@
 Accueil|Favoris|Outils|Images|Multimédia|Fichiers|Paramètres|Mises à jour|Rechercher un outil|Traitement local
-Accès rapide|Sélectionnez un outil ou déposez des fichiers pour commencer.|Déposez vos fichiers ici|ou sélectionnez-les sur votre appareil|Parcourir|Outils suggérés|Effacer|Aucun outil trouvé|Cliquez sur une étoile pour ajouter un favori.|Résultats
+Accès rapide|Aucun outil de cette catégorie ne prend en charge les fichiers sélectionnés.|Déposez vos fichiers ici|ou sélectionnez-les sur votre appareil|Parcourir|Outils suggérés|Effacer|Aucun outil trouvé|Cliquez sur une étoile pour ajouter un favori.|Résultats
 Tous|Convertir|Modifier|Optimiser|Créer|Organiser|Analyser|Archives|Pages|Audio
 Convertir une image|Compresser une image|Redimensionner|Créer un GIF|Recadrer|Tourner et retourner|Filtres|Filigrane|Images en PDF|Fusionner des PDF
 Diviser un PDF|Extraire des pages|Tourner un PDF|Créer un ZIP|Extraire un ZIP|Renommer des fichiers|Trouver les doublons|Somme de contrôle|Formater du JSON|Vidéo en GIF

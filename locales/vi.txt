@@ -1,5 +1,5 @@
 Trang chủ|Yêu thích|Hộp công cụ|Hình ảnh|Đa phương tiện|Tệp|Cài đặt|Cập nhật|Tìm công cụ|Xử lý trên thiết bị
-Bắt đầu nhanh|Chọn công cụ hoặc thả tệp để bắt đầu.|Thả tệp vào đây|hoặc chọn tệp từ thiết bị của bạn|Duyệt tệp|Công cụ gợi ý|Xóa|Không có công cụ phù hợp|Nhấn vào ngôi sao bên cạnh công cụ để lưu ở đây.|Kết quả tìm kiếm
+Bắt đầu nhanh|Không có công cụ nào trong danh mục này hỗ trợ các tệp đã chọn.|Thả tệp vào đây|hoặc chọn tệp từ thiết bị của bạn|Duyệt tệp|Công cụ gợi ý|Xóa|Không có công cụ phù hợp|Nhấn vào ngôi sao bên cạnh công cụ để lưu ở đây.|Kết quả tìm kiếm
 Tất cả|Chuyển đổi|Chỉnh sửa|Tối ưu|Tạo|Sắp xếp|Kiểm tra|Tệp nén|Trang|Âm thanh
 Đổi định dạng ảnh|Nén ảnh|Đổi kích thước ảnh|Tạo GIF|Cắt ảnh|Xoay và lật|Bộ lọc ảnh|Chèn hình mờ|Ảnh sang PDF|Gộp PDF
 Tách PDF|Trích xuất trang|Xoay PDF|Tạo ZIP|Giải nén ZIP|Đổi tên tệp|Tìm tệp trùng lặp|Mã kiểm tra tệp|Định dạng JSON|Video sang GIF

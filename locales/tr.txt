@@ -1,5 +1,5 @@
 Ana sayfa|Favoriler|Araç kutusu|Görseller|Medya|Dosyalar|Ayarlar|Güncellemeler|Araç ara|Yerel işleme
-Hızlı başlangıç|Başlamak için bir araç seçin veya dosyaları sürükleyip bırakın.|Dosyaları buraya bırakın|veya cihazınızdan dosya seçin|Dosyalara göz at|Önerilen araçlar|Temizle|Eşleşen araç yok|Bir aracı buraya kaydetmek için yıldızına tıklayın.|Arama sonuçları
+Hızlı başlangıç|Bu kategoride seçilen dosyaları destekleyen araç yok.|Dosyaları buraya bırakın|veya cihazınızdan dosya seçin|Dosyalara göz at|Önerilen araçlar|Temizle|Eşleşen araç yok|Bir aracı buraya kaydetmek için yıldızına tıklayın.|Arama sonuçları
 Tümü|Dönüştür|Düzenle|İyileştir|Oluştur|Organize et|İncele|Arşivler|Sayfalar|Ses
 Görsel dönüştür|Görsel sıkıştır|Görseli boyutlandır|GIF oluştur|Görseli kırp|Döndür ve çevir|Görsel filtreleri|Filigran|Görselleri PDF yap|PDF birleştir
 PDF böl|Sayfaları ayıkla|PDF döndür|ZIP oluştur|ZIP ayıkla|Dosyaları yeniden adlandır|Yinelenen dosyaları bul|Dosya sağlama toplamı|JSON biçimlendir|Videoyu GIF yap

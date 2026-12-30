@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFile, mkdir } from "node:fs/promises";
+import { PDFDocument } from "pdf-lib";
 import sharp from "sharp";
 await mkdir(".smoke", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
@@ -86,6 +87,102 @@ try {
   await $("#fileType").selectOption("MOV");
   assert.equal(await $(".card").count(), 9);
   assert.equal(await $('[data-tool="19"]').count(), 1);
+  for (const [query, id] of [
+    ["png to jpg", 0],
+    ["combine pdf", 9],
+    ["make smaller", 1],
+    ["mov to mp3", 24],
+    ["pdf to png", 27],
+    ["resize photo", 2],
+    ["pdf", 11],
+  ]) {
+    await $("#search input").fill(query);
+    assert(await $('[data-tool="' + id + '"]').isVisible(), query);
+  }
+  for (const [query, id, format, input] of [
+    ["PNG to JPG", 0, "JPEG", "png"],
+    ["pdf to jpg", 27, "JPEG", "pdf"],
+    ["MP4 → WAV", 24, "WAV", "mp4"],
+    ["mov to webm", 23, "WebM", "mov"],
+    ["png to webp", 0, "WebP", "png"],
+    ["pdf to images", 27, "PNG", "pdf"],
+    ["image to jpg", 0, "JPEG", "png"],
+    ["photo to png", 0, "PNG", "jpg"],
+    ["video to wav", 24, "WAV", "mp4"],
+    ["video to mp4", 23, "MP4", "mov"],
+    ["video to webm", 23, "WebM", "mp4"],
+    ["audio to mp3", 25, "MP3", "wav"],
+    ["csv -> tsv", 30, "TSV", "csv"],
+  ]) {
+    await $("#search input").fill(query);
+    const first = $(".card").first();
+    assert.equal(await first.getAttribute("data-tool"), String(id), query);
+    await first.click();
+    const selected = $("input[name=format]:checked");
+    assert.equal(await selected.inputValue(), format, query);
+    await $("#tool input[type=file]").setInputFiles(
+      input === "png"
+        ? image
+        : {
+            name: "source." + input,
+            mimeType: "",
+            buffer: Buffer.from("test"),
+          },
+    );
+    assert.equal(await selected.inputValue(), format, query);
+    await click('form button:has-text("Reset")');
+    assert.equal(await selected.inputValue(), format, query);
+    await click("#close");
+  }
+  await $("#search input").fill("pdf to png");
+  assert.equal(await $(".card").count(), 1);
+  await $("#search input").fill("png to pdf");
+  assert(await $('[data-tool="8"]').isVisible());
+  await $("#search input").fill("not-a-tool");
+  await click('.empty button:has-text("Clear")');
+  assert.equal(await $("#fileType").inputValue(), "MOV");
+  await click('[data-group="1"]');
+  await click('.empty button:has-text("Home")');
+  assert.equal(await $("#collections [data-shortcut]").count(), 12);
+  await click('[data-shortcut="9"]');
+  const doc = await PDFDocument.create();
+  doc.addPage([120, 180]);
+  doc.addPage([180, 120]);
+  const bytes = Buffer.from(await doc.save());
+  const pdfs = ["a.pdf", "b.pdf"].map((name) => ({
+    name,
+    mimeType: "application/pdf",
+    buffer: bytes,
+  }));
+  await $("#tool input[type=file]").setInputFiles(pdfs);
+  await click('[aria-label="Preview · a.pdf"]');
+  await $(".pdfPreview canvas").waitFor();
+  await click('.pdfPreview [aria-label="Page 2"]');
+  await $(".pdfPreview canvas").waitFor();
+  assert(await $(".pdfPreview canvas").evaluate((c) => c.width > c.height));
+  await p.keyboard.press("Escape");
+  await click('[aria-label="Move down · a.pdf"]');
+  assert.equal(await $(":focus").getAttribute("aria-label"), "Move up · a.pdf");
+  await p.keyboard.press("Enter");
+  assert.equal(await $("#list .row").count(), 2);
+  await click("#close");
+  await $("#choose").setInputFiles(pdfs);
+  await click('[data-group="2"]');
+  await click('.empty button:has-text("Compatible tools")');
+  assert(await $('[data-tool="9"]').isVisible());
+  await click("#queue button");
+  await click('[data-tool="1"]');
+  await $("#tool input[type=file]").setInputFiles(image);
+  await click("form .primary");
+  await $(".save").waitFor();
+  await click('form button:has-text("Reset")');
+  assert(await $(".save").isVisible());
+  await $(".quality input").fill("65");
+  await click('#confirm button:has-text("Cancel")');
+  assert.equal(await $(".quality input").inputValue(), "75");
+  assert(await $(".save").isVisible());
+  await click("#close");
+  await click("#confirm .primary");
   await $("#fileType").selectOption("JPG");
   assert.equal(await $(".card").count(), 16);
   await $("#choose").setInputFiles(image);
@@ -164,6 +261,15 @@ try {
   await click("#queue button");
   await p.setViewportSize({ width: 375, height: 750 });
   await shot("phone");
+  assert.deepEqual(
+    await $(".card").evaluateAll((cards) =>
+      cards.map((c) => Number(c.dataset.tool)),
+    ),
+    [0, 9, 24, 1, 13],
+  );
+  for (const id of [9, 24, 13]) {
+    assert.equal(await $('[data-shortcut="' + id + '"]').count(), 0);
+  }
   assert(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );

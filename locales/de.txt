@@ -1,5 +1,5 @@
 Start|Favoriten|Werkzeuge|Bilder|Medien|Dateien|Einstellungen|Updates|Werkzeuge suchen|Lokale Verarbeitung
-Schnellstart|Wähle ein Werkzeug oder ziehe Dateien hierher.|Dateien hier ablegen|oder Dateien vom Gerät auswählen|Dateien auswählen|Passende Werkzeuge|Leeren|Keine Treffer|Markiere ein Werkzeug mit dem Stern als Favorit.|Suchergebnisse
+Schnellstart|Kein Werkzeug in dieser Kategorie unterstützt die ausgewählten Dateien.|Dateien hier ablegen|oder Dateien vom Gerät auswählen|Dateien auswählen|Passende Werkzeuge|Leeren|Keine Treffer|Markiere ein Werkzeug mit dem Stern als Favorit.|Suchergebnisse
 Alle|Konvertieren|Bearbeiten|Optimieren|Erstellen|Ordnen|Prüfen|Archive|Seiten|Audio
 Bild konvertieren|Bild komprimieren|Bildgröße ändern|GIF erstellen|Bild zuschneiden|Drehen und spiegeln|Bildfilter|Wasserzeichen|Bilder in PDF|PDFs verbinden
 PDF teilen|Seiten extrahieren|PDF drehen|ZIP erstellen|ZIP entpacken|Dateien umbenennen|Duplikate finden|Prüfsumme|JSON formatieren|Video in GIF

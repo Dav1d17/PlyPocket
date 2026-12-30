@@ -1,5 +1,5 @@
 Home|Favorites|Toolbox|Images|Media|Files|Settings|Updates|Search tools|Local processing
-Quick start|Choose a tool or drop files to get started.|Drop files here|or choose files from your device|Browse files|Compatible tools|Clear|No matching tools|Star a tool to save it here.|Search results
+Quick start|No tools in this category support the selected files.|Drop files here|or choose files from your device|Browse files|Compatible tools|Clear|No matching tools|Star a tool to save it here.|Search results
 All|Convert|Edit|Optimize|Create|Organize|Inspect|Archives|Pages|Audio
 Convert image|Compress image|Resize image|GIF maker|Crop image|Rotate & flip|Image filters|Watermark|Images to PDF|Merge PDFs
 Split PDF|Extract pages|Rotate PDF|Create ZIP|Extract ZIP|Rename files|Find duplicates|File checksum|Format JSON|Video to GIF

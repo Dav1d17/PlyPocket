@@ -1,0 +1,54 @@
+name: Windows release build
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/**']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist:win
+      - run: node smoke.js
+      - run: node test.js --desktop
+      - name: Test the installer and portable executable
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $dir = "$env:RUNNER_TEMP\PlyPocket"
+          $setup = Start-Process "release/PlyPocket-Setup-$version.exe" -ArgumentList "/S","/D=$dir" -Wait -PassThru
+          if ($setup.ExitCode -ne 0 -or !(Test-Path "$dir\PlyPocket.exe")) { throw "Installer failed" }
+          foreach ($exe in @("$dir\PlyPocket.exe", "release/PlyPocket-Portable-$version.exe")) {
+            $app = Start-Process $exe -PassThru
+            try {
+              $deadline = (Get-Date).AddSeconds(60)
+              do {
+                Start-Sleep 1
+                $window = Get-Process PlyPocket -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -eq 'PlyPocket'
+              } until ($window -or (Get-Date) -gt $deadline)
+              if (!$window) { throw "No PlyPocket window for $exe" }
+              $window.CloseMainWindow()
+              if (!$app.WaitForExit(20000)) { throw "Failed to close $exe" }
+            } finally {
+              if (!$app.HasExited) { Stop-Process -Id $app.Id -Force }
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          if-no-files-found: error
+          path: |
+            release/PlyPocket-Setup-*.exe
+            release/PlyPocket-Portable-*.exe
+            release/SHA256SUMS.txt
+            windows.png

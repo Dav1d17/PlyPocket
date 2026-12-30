@@ -1,5 +1,5 @@
 Inicio|Favoritos|Herramientas|Imágenes|Multimedia|Archivos|Ajustes|Actualizaciones|Buscar herramientas|Procesamiento local
-Inicio rápido|Elige una herramienta o arrastra archivos para empezar.|Suelta archivos aquí|o elige archivos de tu dispositivo|Elegir archivos|Herramientas sugeridas|Borrar|No hay coincidencias|Marca una herramienta con una estrella para guardarla aquí.|Resultados
+Inicio rápido|Ninguna herramienta de esta categoría admite los archivos seleccionados.|Suelta archivos aquí|o elige archivos de tu dispositivo|Elegir archivos|Herramientas sugeridas|Borrar|No hay coincidencias|Marca una herramienta con una estrella para guardarla aquí.|Resultados
 Todo|Convertir|Editar|Optimizar|Crear|Organizar|Analizar|Archivos comprimidos|Páginas|Audio
 Convertir imagen|Comprimir imagen|Redimensionar imagen|Crear GIF|Recortar imagen|Girar y voltear|Filtros de imagen|Marca de agua|Imágenes a PDF|Unir PDF
 Dividir PDF|Extraer páginas|Girar PDF|Crear ZIP|Extraer ZIP|Renombrar archivos|Buscar duplicados|Suma de verificación|Formatear JSON|Vídeo a GIF

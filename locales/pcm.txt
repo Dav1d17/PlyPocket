@@ -1,5 +1,5 @@
 Home|Tools wey you like|Toolbox|Pictures|Video and sound|Files|Settings|Updates|Find tool|Work for your device
-Start quick|Pick one tool or drop files make you start.|Drop files here|or pick files from your device|Find files|Tools wey fit help|Clear|No tool match|Tap star for any tool make e show here.|Wetin we find
+Start quick|No tool for dis category fit work with di files wey you choose.|Drop files here|or pick files from your device|Find files|Tools wey fit help|Clear|No tool match|Tap star for any tool make e show here.|Wetin we find
 All|Change format|Edit|Make better|Create|Arrange|Check|Archives|Pages|Sound
 Change picture format|Compress picture|Change picture size|Make GIF|Crop picture|Turn or flip|Picture filters|Watermark|Pictures to PDF|Join PDFs
 Split PDF|Bring pages out|Turn PDF|Make ZIP|Open ZIP|Change file names|Find files wey be the same|Check file fingerprint|Arrange JSON|Video to GIF

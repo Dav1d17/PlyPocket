@@ -1,5 +1,5 @@
 Beranda|Favorit|Kotak alat|Gambar|Media|File|Pengaturan|Pembaruan|Cari alat|Pemrosesan lokal
-Mulai cepat|Pilih alat atau letakkan file untuk memulai.|Letakkan file di sini|atau pilih file dari perangkat Anda|Telusuri file|Alat yang disarankan|Bersihkan|Tidak ada alat yang cocok|Klik bintang pada alat untuk menyimpannya di sini.|Hasil pencarian
+Mulai cepat|Tidak ada alat dalam kategori ini yang mendukung berkas yang dipilih.|Letakkan file di sini|atau pilih file dari perangkat Anda|Telusuri file|Alat yang disarankan|Bersihkan|Tidak ada alat yang cocok|Klik bintang pada alat untuk menyimpannya di sini.|Hasil pencarian
 Semua|Konversi|Edit|Optimalkan|Buat|Atur|Periksa|Arsip|Halaman|Audio
 Konversi gambar|Kompres gambar|Ubah ukuran gambar|Buat GIF|Pangkas gambar|Putar dan balik|Filter gambar|Tanda air|Gambar ke PDF|Gabungkan PDF
 Pisahkan PDF|Ekstrak halaman|Putar PDF|Buat ZIP|Ekstrak ZIP|Ganti nama file|Cari file duplikat|Checksum file|Format JSON|Video ke GIF

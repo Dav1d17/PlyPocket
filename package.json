@@ -1,6 +1,6 @@
 {
   "name": "plypocket",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "productName": "PlyPocket",
   "main": "desktop/main.cjs",
   "description": "Offline file converter for Windows and macOS. Edit images, video, audio, PDFs and archives.",

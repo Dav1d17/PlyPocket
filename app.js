@@ -1,6 +1,7 @@
 import {
   createElement,
   House,
+  ArrowRight,
   Star,
   Image as Picture,
   Film,
@@ -37,6 +38,8 @@ function button(parent, label, html, click, cls = "") {
   parent.append(b);
   return b;
 }
+const phone = matchMedia("(max-width: 620px)");
+const mobileHome = [0, 9, 24, 1, 13];
 const home = [0, 1, 2, 8, 3],
   types = [
     [0, House, home],
@@ -79,17 +82,17 @@ const hints = [
 ];
 const keywords = [
   "jpeg jpg png webp avif bmp gif ico icon favicon jfif svg",
-  "shrink reduce optimize jpeg jpg png webp",
-  "dimensions scale pixels",
+  "make smaller shrink reduce optimize jpeg jpg png webp",
+  "dimensions scale pixels photo picture",
   "animation gif",
   "trim cut",
   "mirror",
   "color",
   "text logo",
   "jpg jpeg png",
-  "join combine",
+  "join combine documents",
   "separate",
-  "select",
+  "select pdf",
   "turn",
   "pack archive",
   "unzip unpack",
@@ -211,6 +214,99 @@ function navigation() {
   $("#menu").setAttribute("aria-label", t(2));
   render();
 }
+const description = (i) =>
+  i < 4 ? t(53 + i) : typeof hints[i] === "function" ? hints[i]() : hints[i];
+
+function collections(visible) {
+  const root = $("#collections");
+  root.replaceChildren();
+  for (const [category, shortcuts] of [
+    [4, [9, 10, 27, 28]],
+    [3, [23, 24, 19, 26]],
+    [5, [13, 14, 15, 30]],
+  ]) {
+    const [key, , ids] = types[category];
+    const column = document.createElement("div");
+    const heading = document.createElement("h2");
+    button(
+      heading,
+      t(key) + " · " + t(20) + " (" + ids.length + ")",
+      t(key) + "<small>" + ids.length + "</small>" + icon(ArrowRight, 18),
+      () => {
+        const nav = $('#nav [data-group="' + category + '"]');
+        nav.click();
+        $("h1").focus();
+      },
+    );
+    column.append(heading);
+    const otherTools = [...new Set([...shortcuts, ...ids])].filter(
+      (i) => !visible.includes(i),
+    );
+    for (const i of otherTools.slice(0, 4)) {
+      const row = button(
+        column,
+        title(i),
+        tile(i) + "<span>" + title(i) + "</span>",
+        () => openTool(i),
+      );
+      row.dataset.shortcut = i;
+    }
+    root.append(column);
+  }
+}
+
+function searchTools(q) {
+  // Keep the direction of format queries, e.g. PDF to PNG vs PNG to PDF.
+  const pair = q.match(/^([a-z0-9]+)\s*(?:\bto\b|→|->)\s*([a-z0-9]+)$/);
+  const aliases = new Map([
+    ["image", "png"],
+    ["photo", "png"],
+    ["picture", "png"],
+    ["video", "mp4"],
+    ["audio", "wav"],
+    ["music", "wav"],
+  ]);
+  const ext = pair && (aliases.get(pair[1]) ?? pair[1]);
+  if (
+    ext &&
+    [...fileType.options].some((opt) => opt.value === ext.toUpperCase())
+  ) {
+    const source = { name: "." + ext, type: "" };
+    const target = pair[2] === "jpg" ? "JPEG" : pair[2].toUpperCase();
+    const outputs = { 8: "PDF", 19: "GIF", 20: "WAV", 28: "TXT" };
+    const matches = tools.flatMap((tool, i) => {
+      if (!accepts(i, source)) return [];
+      const formats = tool[6]?.find((spec) => spec.startsWith("Format|"));
+      return outputs[i] === target ||
+        formats?.toUpperCase().split("|").slice(1).includes(target)
+        ? [i]
+        : [];
+    });
+    if (matches.length) return { ids: matches, target };
+  }
+  const terms = q.replace(/→|->/g, " ").split(/\s+/).filter(Boolean);
+  const words = terms.length > 1 ? terms.filter((w) => w !== "to") : terms;
+  const ids = tools.flatMap(([name], i) => {
+    const index = [
+      name,
+      title(i),
+      keywords[i],
+      t(actions[i]),
+      description(i),
+      typeof hints[i] === "string" ? hints[i] : "",
+    ]
+      .join(" ")
+      .toLowerCase();
+    return words.length && words.every((word) => index.includes(word))
+      ? [i]
+      : [];
+  });
+  const exact = (i) =>
+    [title(i), tools[i][0]].some((name) => name.toLowerCase() === q);
+  ids.sort((a, b) => Number(exact(b)) - Number(exact(a)));
+  return { ids };
+}
+
 function render() {
   $("#warning").textContent = "";
   const q = search.value.trim().toLowerCase(),
@@ -218,7 +314,8 @@ function render() {
   $("#nav")
     .querySelectorAll("button")
     .forEach((b, i) => b.setAttribute("aria-pressed", !q && group === i));
-  const ext = fileType.value;
+  const ext = q ? "" : fileType.value;
+  $("#collections").hidden = !homeView || !!ext;
   $("#browse").hidden = !homeView;
   grid.classList.toggle("shortcuts", homeView && !ext);
   $("#dropzone").hidden = !homeView;
@@ -242,21 +339,19 @@ function render() {
         ? t(10)
         : t(types[group][0]);
   let ids = types[group][2];
-  if (q)
-    ids = tools.flatMap(([name], i) =>
-      [
-        name,
-        title(i),
-        keywords[i],
-        t(actions[i]),
-        hints[i] instanceof Function ? hints[i]() : hints[i],
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(q)
-        ? [i]
-        : [],
+  if (homeView && !ext) {
+    const defaults = phone.matches ? mobileHome : home;
+    const pinned = favorites
+      .map((name) => tools.findIndex(([key]) => key === name))
+      .filter((i) => i >= 0);
+    ids = [...new Set([...pinned.reverse(), ...defaults])].slice(
+      0,
+      defaults.length,
     );
+    collections(ids);
+  }
+  let target;
+  if (q) ({ ids, target } = searchTools(q));
   else if ((queue.length || ext) && group === 0)
     ids = tools
       .map((_, i) => i)
@@ -293,15 +388,37 @@ function render() {
     if (filter !== 20) ids = ids.filter((i) => matches(i, filter));
   }
   grid.replaceChildren();
-  if (!ids.length)
-    grid.textContent = group === 1 && !q && !queue.length ? t(18) : t(17);
+  if (!ids.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    const noFavorites = group === 1 && !q && !favorites.length;
+    const message = document.createElement("p");
+    message.textContent = noFavorites
+      ? t(18)
+      : queue.length && !q
+        ? t(11)
+        : t(17);
+    empty.append(message);
+    const label = queue.length ? t(15) : t(0);
+    button(empty, label, icon(queue.length ? Folder : House) + label, () => {
+      $('#nav [data-group="0"]').click();
+      $(".card")?.focus();
+    });
+    if (queue.length)
+      button(empty, t(14), icon(Upload) + t(14), () => $("#choose").click());
+    if (q)
+      button(empty, t(16), icon(X) + t(16), () => {
+        search.value = "";
+        render();
+        search.focus();
+      });
+    grid.append(empty);
+  }
   for (const i of ids) {
     const name = tools[i][0],
       fav = favorites.includes(name);
     const a = document.createElement("article");
-    const desc =
-      { 0: t(53), 1: t(54), 2: t(55), 3: t(56) }[i] ??
-      (typeof hints[i] === "function" ? hints[i]() : hints[i]);
+    const desc = description(i);
     const card = button(
       a,
       title(i),
@@ -311,7 +428,7 @@ function render() {
         '</b><small dir="auto">' +
         desc +
         "</small></span>",
-      () => openTool(i),
+      () => openTool(i, target),
       "card",
     );
     card.dataset.tool = i;
@@ -412,6 +529,9 @@ document.ondrop = (e) => {
   $("#dropzone").classList.remove("over");
   if (!$("dialog[open]")) suggest([...e.dataTransfer.files]);
 };
+phone.addEventListener("change", () => {
+  if (grid.classList.contains("shortcuts")) render();
+});
 const scheme = matchMedia("(prefers-color-scheme: dark)");
 function theme() {
   const mode = read("theme", "light");
@@ -515,6 +635,6 @@ if (api) {
   });
 }
 import { open } from "./tool-ui.js";
-function openTool(i) {
-  open(i, { queue, accepts, overLimit, button, icon, tile });
+function openTool(i, target) {
+  open(i, { target, queue, accepts, overLimit, button, icon, tile });
 }

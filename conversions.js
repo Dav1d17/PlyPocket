@@ -77,7 +77,7 @@ export async function transcode(file, format, cancel) {
   }
 }
 
-export async function exportPDF(file, textOnly, scale, save, cancel) {
+export async function withPDF(file, use) {
   const data = await file.arrayBuffer();
   const url = URL.createObjectURL(
     new Blob([worker], { type: "text/javascript" }),
@@ -93,7 +93,17 @@ export async function exportPDF(file, textOnly, scale, save, cancel) {
     isEvalSupported: false,
   });
   try {
-    const doc = await task.promise;
+    return await use(await task.promise);
+  } finally {
+    await task.destroy();
+    pdfWorker.destroy();
+    port.terminate();
+    URL.revokeObjectURL(url);
+  }
+}
+
+export async function exportPDF(file, textOnly, scale, save, cancel) {
+  return withPDF(file, async (doc) => {
     if (doc.numPages > 500) throw Error("Page limit");
     const text = [];
     for (let i = 1; i <= doc.numPages; i++) {
@@ -125,12 +135,7 @@ export async function exportPDF(file, textOnly, scale, save, cancel) {
       if (!result.trim()) throw Error("No readable text");
       return result;
     }
-  } finally {
-    await task.destroy();
-    pdfWorker.destroy();
-    port.terminate();
-    URL.revokeObjectURL(url);
-  }
+  });
 }
 
 export async function frames(file, save, cancel) {

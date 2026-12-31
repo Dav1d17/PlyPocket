@@ -5,7 +5,7 @@
   &nbsp;
   <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-Portable-1.4.0.exe"><img src="portable.png" width="31%" alt="Download the portable EXE for PlyPocket 1.4.0"></a>
   &nbsp;
-  <a href="https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg"><img src="macos.png" width="31%" alt="Download the universal macOS installer for PlyPocket 1.4.0"></a>
+  <a href="#macos"><img src="macos.png" width="31%" alt="Install PlyPocket 1.4.0 for macOS"></a>
 </p>
 
 <p align="center">
@@ -22,11 +22,48 @@ Star a tool to bring it to the front of **Quick start**. Search for **PNG to JPG
 
 ## macOS
 
+The macOS installer is unsigned and not notarized, so macOS Gatekeeper blocks `.pkg` files downloaded in a browser. **Install using Terminal** below to verify the download and install cleanly to `/Applications`.
+
+1. **Quit PlyPocket** if it is already open.
+2. **Open Terminal:** press **⌘ Space**, type `Terminal`, and press **Return**.
+3. **Copy and paste this command**, then press **Return**:
+
+```sh
+(
+  set -e
+  dir=$(mktemp -d)
+  trap 'rm -rf "$dir"' EXIT
+  curl -fL "https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg" -o "$dir/PlyPocket.pkg"
+  curl -fL "https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg.sha256" -o "$dir/PlyPocket.pkg.sha256"
+  echo "$(awk '{print $1}' "$dir/PlyPocket.pkg.sha256")  $dir/PlyPocket.pkg" | shasum -a 256 -c -
+  sudo installer -pkg "$dir/PlyPocket.pkg" -target /
+)
+```
+
+4. When Terminal asks for `Password:`, type your Mac login password (nothing will appear as you type) and press **Return**.
+5. When it finishes, open **PlyPocket** from **Applications** (or press **⌘ Space** and search `PlyPocket`).
+
+This command downloads the universal installer (Apple silicon and Intel, macOS 12 or later) to a temporary folder, checks its SHA-256 checksum, installs it in `/Applications`, and deletes the temporary folder. A separate copy in your home Applications folder stays in place.
+
+<details>
+<summary><strong>Prefer to download the .pkg manually?</strong></summary>
+
 **[Download the universal Mac installer](https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg)** · [SHA-256 checksum](https://github.com/Dav1d17/PlyPocket/releases/download/v1.4.0/PlyPocket-macOS-1.4.0-universal.pkg.sha256)
 
-PlyPocket checks GitHub for updates at launch. You can also select **Check for updates** in Settings. Choose **Update now** to download and verify the new package, save your work, then choose **Close and install**. Follow the prompts in Apple’s Installer and reopen PlyPocket from Applications.
+If macOS shows **"Apple could not verify…"** when you open it:
 
-The universal installer targets macOS 12 or later on Apple silicon and Intel. Quit PlyPocket, open the `.pkg` and follow the prompts to install in `/Applications`. A separate copy in your home Applications folder stays in place.
+1. Click **Done** (not **Move to Trash**).
+2. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to `PlyPocket-macOS-1.4.0-universal.pkg`.
+
+Or, after checking the SHA-256 checksum, remove the quarantine flag in Terminal:
+
+```sh
+xattr -d com.apple.quarantine ~/Downloads/PlyPocket-macOS-1.4.0-universal.pkg
+```
+
+</details>
+
+PlyPocket checks GitHub for updates at launch. You can also select **Check for updates** in Settings. Choose **Update now** to download and verify the new package, save your work, then choose **Close and install**. Follow the prompts in Apple’s Installer and reopen PlyPocket from Applications.
 
 To build on macOS with Node.js 24, npm and Apple command line tools, run `npm ci` and `npm run dist:mac`. The installer and SHA-256 checksum are in `release/`. The app uses an ad hoc signature. The installer is unsigned and the package has no Apple notarization. Gatekeeper may block downloaded copies.
 
